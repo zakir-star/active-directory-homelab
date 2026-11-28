@@ -230,9 +230,6 @@ IIS was already installed on both NLB hosts before this lab configuration.
 5. Save the HTML file.
 6. Keep the existing IIS page content unchanged apart from the added heading.
 
-**📸 Screenshot 5 — NLB-01 IIS default page customized with the NLB-01 heading**
-
-[NLB-01 IIS default page customized with the NLB-01 heading](screenshots/Screenshot%20(5).png)
 
 ### Step 5 — Customize the IIS Default Page on NLB-02
 
@@ -253,9 +250,6 @@ IIS was already installed on both NLB hosts before this lab configuration.
 5. Save the HTML file.
 6. Keep the existing IIS page content unchanged apart from the added heading.
 
-**📸 Screenshot 6 — NLB-02 IIS default page customized with the NLB-02 heading**
-
-[NLB-02 IIS default page customized with the NLB-02 heading](screenshots/Screenshot%20(6).png)
 
 ### Step 6 — Create the DNS Host (A) Record on DC-01
 
@@ -279,9 +273,9 @@ The resulting fully qualified domain name is:
 nlb.example.com
 ```
 
-**📸 Screenshot 7 — DNS Host (A) record nlb pointing to 10.0.0.100**
+**📸 Screenshot 5 — DNS Host (A) record nlb pointing to 10.0.0.100**
 
-[DNS Host (A) record nlb pointing to 10.0.0.100](screenshots/Screenshot%20(7).png)
+[DNS Host (A) record nlb pointing to 10.0.0.100](screenshots/Screenshot%20(5).png)
 
 ### Step 7 — Verify Website Access Through the NLB Cluster
 
@@ -301,9 +295,9 @@ nlb.example.com
 
 5. Record the host response displayed during this initial test.
 
-**📸 Screenshot 8 — nlb.example.com displaying the IIS page from NLB-01**
+**📸 Screenshot 6 — nlb.example.com displaying the IIS page from NLB-01**
 
-[nlb.example.com displaying the IIS page from NLB-01](screenshots/Screenshot%20(8).png)
+[nlb.example.com displaying the IIS page from NLB-01](screenshots/Screenshot%20(6).png)
 
 ### Step 8 — Verify NLB Host Failover by Shutting Down NLB-01
 
@@ -324,9 +318,9 @@ nlb.example.com
 
 6. This confirms that the website remained accessible through the cluster address while NLB-01 was shut down, and that NLB-02 handled the tested request.
 
-**📸 Screenshot 9 — nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down**
+**📸 Screenshot 5 — nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down**
 
-[nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down](screenshots/Screenshot%20(9).png)
+[nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down](screenshots/Screenshot%20(5).png)
 
 ## 🔎 Verification
 
