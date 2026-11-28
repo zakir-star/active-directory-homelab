@@ -131,7 +131,7 @@ IIS was already installed on both NLB hosts before this lab configuration.
 
 **📸 Screenshot 1 — Network Load Balancing feature installed on NLB-01 and NLB-02**
 
-![NLB feature installed on NLB-01 and NLB-02](screenshots/Screenshot%20(1).png)
+[NLB feature installed on NLB-01 and NLB-02](screenshots/Screenshot%20(1).png)
 
 ### Step 2 — Create the NLB Cluster on NLB-01
 
@@ -184,11 +184,11 @@ IIS was already installed on both NLB hosts before this lab configuration.
 
 **📸 Screenshot 2 — New NLB cluster configured with the 10.0.0.100 cluster IP**
 
-![New NLB cluster configured with the 10.0.0.100 cluster IP](screenshots/Screenshot%20(2).png)
+[New NLB cluster configured with the 10.0.0.100 cluster IP](screenshots/Screenshot%20(2).png)
 
 **📸 Screenshot 3 — HTTP and HTTPS port rules configured on the NLB cluster**
 
-![HTTP and HTTPS port rules configured on the NLB cluster](screenshots/Screenshot%20(3).png)
+[HTTP and HTTPS port rules configured on the NLB cluster](screenshots/Screenshot%20(3).png)
 
 ### Step 3 — Add NLB-02 to the Existing Cluster
 
@@ -209,7 +209,7 @@ IIS was already installed on both NLB hosts before this lab configuration.
 
 **📸 Screenshot 4 — NLB-01 and NLB-02 successfully added to the NLB cluster**
 
-![NLB-01 and NLB-02 successfully added to the NLB cluster](screenshots/Screenshot%20(4).png)
+[NLB-01 and NLB-02 successfully added to the NLB cluster](screenshots/Screenshot%20(4).png)
 
 ### Step 4 — Customize the IIS Default Page on NLB-01
 
@@ -232,7 +232,7 @@ IIS was already installed on both NLB hosts before this lab configuration.
 
 **📸 Screenshot 5 — NLB-01 IIS default page customized with the NLB-01 heading**
 
-![NLB-01 IIS default page customized with the NLB-01 heading](screenshots/Screenshot%20(5).png)
+[NLB-01 IIS default page customized with the NLB-01 heading](screenshots/Screenshot%20(5).png)
 
 ### Step 5 — Customize the IIS Default Page on NLB-02
 
@@ -255,7 +255,7 @@ IIS was already installed on both NLB hosts before this lab configuration.
 
 **📸 Screenshot 6 — NLB-02 IIS default page customized with the NLB-02 heading**
 
-![NLB-02 IIS default page customized with the NLB-02 heading](screenshots/Screenshot%20(6).png)
+[NLB-02 IIS default page customized with the NLB-02 heading](screenshots/Screenshot%20(6).png)
 
 ### Step 6 — Create the DNS Host (A) Record on DC-01
 
@@ -281,7 +281,7 @@ nlb.example.com
 
 **📸 Screenshot 7 — DNS Host (A) record nlb pointing to 10.0.0.100**
 
-![DNS Host (A) record nlb pointing to 10.0.0.100](screenshots/Screenshot%20(7).png)
+[DNS Host (A) record nlb pointing to 10.0.0.100](screenshots/Screenshot%20(7).png)
 
 ### Step 7 — Verify Website Access Through the NLB Cluster
 
@@ -303,7 +303,7 @@ nlb.example.com
 
 **📸 Screenshot 8 — nlb.example.com displaying the IIS page from NLB-01**
 
-![nlb.example.com displaying the IIS page from NLB-01](screenshots/Screenshot%20(8).png)
+[nlb.example.com displaying the IIS page from NLB-01](screenshots/Screenshot%20(8).png)
 
 ### Step 8 — Verify NLB Host Failover by Shutting Down NLB-01
 
@@ -326,7 +326,7 @@ nlb.example.com
 
 **📸 Screenshot 9 — nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down**
 
-![nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down](screenshots/Screenshot%20(9).png)
+[nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down](screenshots/Screenshot%20(9).png)
 
 ## 🔎 Verification
 
