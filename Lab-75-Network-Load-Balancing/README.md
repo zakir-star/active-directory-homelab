@@ -230,7 +230,6 @@ IIS was already installed on both NLB hosts before this lab configuration.
 5. Save the HTML file.
 6. Keep the existing IIS page content unchanged apart from the added heading.
 
-
 ### Step 5 — Customize the IIS Default Page on NLB-02
 
 1. Sign in to `NLB-02`.
@@ -249,7 +248,6 @@ IIS was already installed on both NLB hosts before this lab configuration.
 
 5. Save the HTML file.
 6. Keep the existing IIS page content unchanged apart from the added heading.
-
 
 ### Step 6 — Create the DNS Host (A) Record on DC-01
 
@@ -318,9 +316,9 @@ nlb.example.com
 
 6. This confirms that the website remained accessible through the cluster address while NLB-01 was shut down, and that NLB-02 handled the tested request.
 
-**📸 Screenshot 5 — nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down**
+**📸 Screenshot 7 — nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down**
 
-[nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down](screenshots/Screenshot%20(5).png)
+[nlb.example.com displaying the IIS page from NLB-02 while NLB-01 is shut down](screenshots/Screenshot%20(7).png)
 
 ## 🔎 Verification
 
