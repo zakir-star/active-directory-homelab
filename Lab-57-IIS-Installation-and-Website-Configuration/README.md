@@ -303,7 +303,7 @@ This verifies that the virtual directory is accessible from both computers.
 
 ![infozak.com HTTP binding changed to port 8080, with successful access on 8080 and unsuccessful access on port 80](screenshots/Screenshot%20(37).png)
 
-**📸 Screenshot 7 — infozak.com HTTP binding changed to port 8080, with unsuccessful access on 80**
+**📸 Screenshot 8 — infozak.com HTTP binding changed to port 8080, with unsuccessful access on 80**
 
 ![infozak.com HTTP binding changed to port 8080, with unsuccessful access on port 80](screenshots/Screenshot%20(38).png)
 
