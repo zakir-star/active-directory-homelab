@@ -90,7 +90,7 @@ Storage Replica uses SMB 3 as its network transport. SMB capabilities such as Mu
 Relevant points include:
 
 - TCP/IP connectivity is required between replication partners.
-- SMB uses TCP port 445; SMB Direct uses TCP port 5445 where applicable.
+- SMB replication normally uses TCP port 445. TCP port 5445 is required when using iWARP-based SMB Direct; the required ports depend on the selected network configuration.
 - SMB signing and encryption capabilities help protect data in transit.
 - RDMA-capable networking can improve throughput and reduce latency when supported by the hardware and configuration.
 - Firewall rules and name resolution must allow the required communication between replication partners.
@@ -283,3 +283,4 @@ Storage Replica provides Windows Server with block-level volume replication for 
 - [Storage Replica overview](https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview)
 - [Server-to-server Storage Replica](https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication)
 - [Cluster-to-cluster Storage Replica](https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/cluster-to-cluster-storage-replication)
+- [Test-SRTopology PowerShell reference](https://learn.microsoft.com/en-us/powershell/module/storagereplica/test-srtopology?view=windowsserver2022-ps)
