@@ -154,7 +154,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 6. Sign in and open **Server Manager → Local Server**.
 7. Confirm that the three network adapters are visible.
 
-**📸 Screenshot — Three network adapters available on NLB-01 and NLB-02**
+**📸 Screenshot — Three network adapters available on NLB-01 and NLB-02 with NIC Teaming Disabled**
 
 ![Three network adapters available on NLB-01 and NLB-02](screenshots/Screenshot%20(1).png)
 
@@ -186,7 +186,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 
 **📸 Screenshot — NLB-01 Team-1 advanced settings: Switch Independent, Address Hash, and no standby adapter**
 
-![NLB-01 Team-1 advanced settings: Switch Independent, Address Hash, and no standby adapter](screenshots/Screenshot%20(2).png)
+![NLB-01 Team-1 advanced settings: Switch Independent, Address Hash, and no standby adapter](screenshots/Screenshot%20(3).png)
 
 10. Review the configuration and click **OK**.
 11. A warning message may appear while the team is being created. Allow the configuration to proceed and wait for all three adapters to show **Active** in the NIC Teaming console.
@@ -194,7 +194,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 
 **📸 Screenshot — NLB-01 Team-1 with all three active member adapters**
 
-![NLB-01 Team-1 with all three active member adapters](screenshots/Screenshot%20(3).png)
+![NLB-01 Team-1 with all three active member adapters](screenshots/Screenshot%20(5).png)
 
 ### Step 4 — Configure the Team Interface IP Address on NLB-01
 
@@ -271,7 +271,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 
 **📸 Screenshot — NLB-02 Team-1 configured with all three active adapters and IP address 10.0.0.3**
 
-![NLB-02 Team-1 configured with all three active adapters and IP address 10.0.0.3](screenshots/Screenshot%20(4).png)
+![NLB-02 Team-1 configured with all three active adapters and IP address 10.0.0.3](screenshots/Screenshot%20(12).png)
 
 ### Step 7 — Verify NIC Teaming on Both Servers
 
@@ -293,7 +293,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 
 **📸 Screenshot — NLB-01 Team-1 status showing 3.0 Gbps with all three adapters active**
 
-![NLB-01 Team-1 status showing 3.0 Gbps with all three adapters active](screenshots/Screenshot%20(5).png)
+![NLB-01 Team-1 status showing 3.0 Gbps with all three adapters active](screenshots/Screenshot%20(13).png)
 
 ### Step 9 — Test Team Connectivity and Adapter Redundancy on NLB-01
 
@@ -315,7 +315,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 
 **📸 Screenshot — Redundancy test: continuous ping without packet loss and Team-1 showing 1.0 Gbps**
 
-![Redundancy test: continuous ping without packet loss and Team-1 showing 1.0 Gbps](screenshots/Screenshot%20(6).png)
+![Redundancy test: continuous ping without packet loss and Team-1 showing 1.0 Gbps](screenshots/Screenshot%20(16).png)
 
 ## 🔎 Verification
 
