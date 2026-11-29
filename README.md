@@ -58,8 +58,6 @@ The roadmap is organized into phases. Labs marked **Completed** reflect work alr
 | **15** | [Effective Access and Share Troubleshooting](Lab-15-Effective-Access-and-Share-Troubleshooting/README.md) | ✅ Completed | Compare effective network access before and after changing share permissions, troubleshoot access denial, and verify a successful file modification on DC-01 |
 | **16** | [File Server Resource Manager (FSRM)](Lab-16-File-Server-Resource-Manager/README.md) | ✅ Completed | Configure hard and soft quotas and enforce active image-file screening |
 
-
-
 ### Phase 5 — Disk Management and Storage Fundamentals
 
 | Lab | Title | Status | What it covers |
@@ -158,7 +156,6 @@ These labs cover distributed file access, replication, caching, and storage effi
 | **69** | [Data Deduplication](Lab-69-Data-Deduplication/README.md) | ✅ Completed | Install the Data Deduplication role service, configure the `E:\` volume for General purpose file server optimization, run and monitor an optimization job, and verify a 54% deduplication rate with 5.26 GB in reported savings |
 | **70** | [Network File System (NFS)](Lab-70-Network-File-System-NFS/README.md) | ✅ Completed | Configure a Windows Server NFS share, mount it from a Red Hat Linux client, and verify bidirectional file access |
 
-
 ### Phase 13 — Hyper-V and Virtualization
 
 Hyper-V labs will be performed only where the host hardware and nested-virtualization setup support them. VMware Workstation remains the current lab hypervisor.
@@ -178,7 +175,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | **74** | [Cluster Quorum and Disk Witness](Lab-74-Cluster-Quorum-and-Witness/README.md) | ✅ Completed | Create a 1 GB iSCSI disk on DC-01, connect it to NODE-1 and NODE-2, add it to Cluster-1 as a disk witness, and verify cluster status and shared-folder access during a node shutdown test |
 | **75** | [Network Load Balancing (NLB)](Lab-75-Network-Load-Balancing/README.md) | ✅ Completed | Configure a two-host multicast NLB cluster, publish the cluster IP through DNS, and verify IIS host failover when NLB-01 is shut down |
 | **76** | [NIC Teaming Configuration and Load Balancing](Lab-76-NIC-Teaming-Configuration/README.md) | ✅ Completed | Create a separate three-adapter NIC team on NLB-01 and NLB-02 using Switch Independent mode and Address Hash load balancing, assign team interface IP addresses, and verify connectivity continuity after disabling two adapters on NLB-01 |
-| **77** | [Storage Replication](Lab-77-Storage-Replication/README.md) | 📋 Planned | Explore Windows Server Storage Replica, including block-level replication, synchronous and asynchronous modes, supported topologies, storage and network prerequisites, and deployment considerations |
+| **77** | [Storage Replication](Lab-77-Storage-Replica-and-Replicated-Storage/README.md) | 📋 Planned | Explore Windows Server Storage Replica, including block-level replication, synchronous and asynchronous modes, supported topologies, storage and network prerequisites, and deployment considerations |
 
 ### Phase 15 — Advanced Identity and Certificate Services
 
@@ -216,8 +213,6 @@ These topics focus on Windows Server roles and infrastructure features rather th
 
 ---
 
----
-
 ## 🛠️ Quick AD Administration Tasks
 
 Short, focused guides for common Active Directory tasks that complement the main lab sequence. These remain separate from the numbered labs and will be documented as each task is completed.
@@ -238,10 +233,11 @@ Short, focused guides for common Active Directory tasks that complement the main
 | Component | Details |
 |-----------|---------|
 | Hypervisor | VMware Workstation |
-| Domain Controllers | Windows Server 2022 (`DC-01`, `ADC`) |
-| Client Machine | Windows 10 |
+| Domain Controllers | Windows Server 2022 (`DC-01` — `10.0.0.1`, `DC-02` — `10.0.0.3`) |
+| Client Machine | Windows 11 (`CLIENT-01` — `10.0.0.10`) |
 | Domain | `example.com` |
-| Domain Controller FQDN | `DC-01.example.com` |
+| Domain Controller FQDNs | `DC-01.example.com`, `DC-02.example.com` |
+| Network | VMware `vmnet0` |
 | Domain User | `user01` |
 | Tools Used | Active Directory Users and Computers (ADUC), Server Manager, Group Policy Management |
 
@@ -250,14 +246,21 @@ Short, focused guides for common Active Directory tasks that complement the main
 ```text
 +------------------- VMware Workstation -------------------+
 |                                                          |
-|   +----------------------+      +---------------------+  |
-|   | DC-01                |      | Windows 10 Client   |  |
-|   | Windows Server 2022  |<---->| Domain-joined       |  |
-|   | AD DS + DNS          |      | Signs in as user01  |
-|   | IP: 10.0.0.1/24      |      | IP: 10.0.0.2/24     |
-|   +----------------------+      +---------------------+  |
+|   +----------------------+      +----------------------+ |
+|   | DC-01                |      | DC-02                | |
+|   | Windows Server 2022  |      | Windows Server 2022  | |
+|   | AD DS + DNS          |      | Additional DC + DNS  | |
+|   | IP: 10.0.0.1/24      |      | IP: 10.0.0.3/24      | |
+|   +----------------------+      +----------------------+ |
 |                                                          |
-|   Network mode: NAT                                      |
+|   +----------------------+                               |
+|   | CLIENT-01            |                               |
+|   | Windows 11           |                               |
+|   | Domain-joined        |                               |
+|   | IP: 10.0.0.10/24     |                               |
+|   +----------------------+                               |
+|                                                          |
+|   Network: VMware vmnet0                                 |
 +----------------------------------------------------------+
 ```
 
