@@ -24,7 +24,7 @@ Configure NIC Teaming on two Windows Server 2022 hosts, combine three physical n
 
 ## 📚 Theory — NIC Teaming
 
-### What Is NIC Teaming?
+### 1. What Is NIC Teaming?
 
 NIC Teaming, also known as network interface card teaming or load balancing and failover (LBFO), is a Windows Server feature that combines multiple physical network adapters into one logical team interface.
 
@@ -32,7 +32,7 @@ The team interface is presented to the operating system as a single network conn
 
 NIC Teaming is used to improve network availability and, depending on the teaming and load-balancing configuration, distribute network traffic across multiple physical adapters.
 
-### Why Is NIC Teaming Used?
+### 2. Why Is NIC Teaming Used?
 
 A server that depends on only one network adapter can lose network connectivity if that adapter, its cable, or its connected network path fails.
 
@@ -40,7 +40,7 @@ NIC Teaming can reduce this single-adapter dependency by allowing multiple netwo
 
 NIC Teaming can also distribute traffic across team members. The actual throughput available to an individual connection depends on the selected load-balancing algorithm, traffic patterns, network infrastructure, and adapter capabilities.
 
-### How NIC Teaming Works
+### 3. How NIC Teaming Works
 
 NIC Teaming groups multiple physical network adapters into a logical team interface.
 
@@ -52,7 +52,7 @@ NIC Teaming groups multiple physical network adapters into a logical team interf
 
 In this lab, each server uses three active adapters in a team named `Team-1`. The team interface receives the server's static IP address.
 
-### NIC Teaming Modes
+### 4. NIC Teaming Modes
 
 Windows Server NIC Teaming supports the following teaming modes:
 
@@ -72,7 +72,7 @@ LACP dynamically negotiates link aggregation between the server and a compatible
 
 This lab uses **Switch Independent** mode. No switch-side link aggregation configuration is required for the team.
 
-### NIC Teaming Load-Balancing Modes
+### 5. NIC Teaming Load-Balancing Modes
 
 Windows Server NIC Teaming provides different ways to distribute outgoing traffic across team members.
 
@@ -94,7 +94,7 @@ Dynamic combines aspects of address-hash and Hyper-V-port distribution. It can d
 
 This lab uses **Address Hash**, not Dynamic.
 
-### Active and Standby Adapters
+### 6. Active and Standby Adapters
 
 NIC Teaming can be configured with all adapters active or with one or more adapters reserved as standby members.
 
@@ -103,7 +103,7 @@ NIC Teaming can be configured with all adapters active or with one or more adapt
 
 In this lab, **Standby adapter** is set to **None**, so Ethernet 0, Ethernet 1, and Ethernet 2 are all active members of each team.
 
-### NIC Teaming and Network Redundancy
+### 7. NIC Teaming and Network Redundancy
 
 Redundancy means that an alternative network path remains available when one or more components fail.
 
@@ -115,7 +115,7 @@ The displayed aggregate speed is not a guarantee that a single network connectio
 
 In this lab, the continuous ping test to the default gateway is used to observe whether connectivity remains available after two team members are disabled.
 
-### NIC Teaming vs. Network Load Balancing (NLB)
+### 8. NIC Teaming vs. Network Load Balancing (NLB)
 
 NIC Teaming and Network Load Balancing are different Windows Server technologies.
 
@@ -128,9 +128,22 @@ NIC Teaming and Network Load Balancing are different Windows Server technologies
 
 In this lab, NIC Teaming is configured independently on NLB-01 and NLB-02. The existing server names do not mean that the two servers are members of one NIC team. Each server has its own separate `Team-1` interface.
 
-### 🌍 Where NIC Teaming Is Used
+### 9. 🌍 Where NIC Teaming Is Used
 
 Organizations use NIC Teaming on Windows servers that require resilient network connectivity or traffic distribution across multiple adapters. For example, a file server or virtualization host may use several network adapters in a team so that network access can continue when an adapter or its connection becomes unavailable. Administrators must also consider switch configuration, VLANs, adapter compatibility, bandwidth requirements, and the network design.
+
+
+### 10. Lab-Specific Configuration and Test Notes
+
+- NIC Teaming was configured separately on NLB-01 and NLB-02. Each server has its own team named `Team-1`; the two servers are not members of one shared NIC team.
+- The load-balancing mode used in this lab is **Address Hash**, not Dynamic.
+- All three adapters were selected as active members. No standby adapter was configured.
+- The IP address was assigned to the logical `Team-1` interface, not to the individual physical team members.
+- The initial blank status/details observed on an individual physical adapter was not used as the server's team IP configuration. The static IP settings were applied to the Team-1 interface.
+- The observed 3.0 Gbps and 1.0 Gbps values are the speeds displayed in the Team-1 Status window. They should not be interpreted as a guarantee of single-connection throughput.
+- The redundancy test was performed on NLB-01. Ethernet 0 and Ethernet 1 were disabled while Ethernet 2 remained enabled. The continuous ping to `10.0.0.1` continued without a dropped packet during this test.
+- The test demonstrates connectivity continuity in this lab scenario. It does not prove that every possible adapter, cable, switch, or network failure will be lossless.
+- Disabling the two adapters was a test action. Re-enable them after capturing the required evidence if you want to return NLB-01 to its original three-active-adapter configuration.
 
 ## ⚙️ Lab Configuration
 
@@ -154,7 +167,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 6. Sign in and open **Server Manager → Local Server**.
 7. Confirm that the three network adapters are visible.
 
-**📸 Screenshot 1 — Three network adapters available on NLB-01 and NLB-02**
+**📸 Screenshot — Three network adapters available on NLB-01 and NLB-02**
 
 ![Three network adapters available on NLB-01 and NLB-02](screenshots/Screenshot%20(1).png)
 
@@ -184,17 +197,18 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
    | Load balancing mode | Address Hash |
    | Standby adapter | None (all adapters active) |
 
+**📸 Screenshot — NLB-01 Team-1 advanced settings: Switch Independent, Address Hash, and no standby adapter**
+
+![NLB-01 Team-1 advanced settings: Switch Independent, Address Hash, and no standby adapter](screenshots/Screenshot%20(3).png)
+
+
 10. Review the configuration and click **OK**.
 11. A warning message may appear while the team is being created. Allow the configuration to proceed and wait for all three adapters to show **Active** in the NIC Teaming console.
 12. Confirm that `Team-1` appears in the Teams section.
 
-**📸 Screenshot 2 — NLB-01 Team-1 with all three active member adapters**
+**📸 Screenshot — NLB-01 Team-1 with all three active member adapters**
 
 ![NLB-01 Team-1 with all three active member adapters](screenshots/Screenshot%20(2).png)
-
-**📸 Screenshot 3 — NLB-01 Team-1 advanced settings: Switch Independent, Address Hash, and no standby adapter**
-
-![NLB-01 Team-1 advanced settings: Switch Independent, Address Hash, and no standby adapter](screenshots/Screenshot%20(3).png)
 
 ### Step 4 — Configure the Team Interface IP Address on NLB-01
 
@@ -268,7 +282,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 7. Return to **Server Manager → Local Server** and refresh the view.
 8. Confirm that NIC Teaming shows **Enabled** and `Team-1` displays IP address `10.0.0.3`.
 
-**📸 Screenshot 4 — NLB-02 Team-1 configured with all three active adapters and IP address 10.0.0.3**
+**📸 Screenshot — NLB-02 Team-1 configured with all three active adapters and IP address 10.0.0.3**
 
 ![NLB-02 Team-1 configured with all three active adapters and IP address 10.0.0.3](screenshots/Screenshot%20(4).png)
 
@@ -283,14 +297,16 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
    - NLB-02 — `10.0.0.3`
 6. Open the NIC Teaming console on each server and verify that Ethernet 0, Ethernet 1, and Ethernet 2 are active members of the team.
 
-### Step 8 — Test Team Connectivity and Adapter Redundancy on NLB-01
+### Step 8 — Record the Initial Team Speed on NLB-01
 
 1. Sign in to `NLB-01`.
 2. Open **Network Connections** by pressing **Windows + R**, entering `ncpa.cpl`, and pressing Enter.
 3. Right-click the **Team-1** adapter and select **Status**.
 4. Observe the displayed connection speed. With all three 1 Gbps adapters active, the team status displayed **3.0 Gbps**.
 
-5. Open Command Prompt.
+### Step 9 — Test Team Connectivity and Adapter Redundancy on NLB-01
+
+1. Open Command Prompt.
 6. Start a continuous ping to the default gateway:
 
    ```cmd
@@ -306,11 +322,11 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 13. Open the **Team-1 Status** window again.
 14. Observe that the displayed team speed decreased from **3.0 Gbps** to **1.0 Gbps** after two adapters were disabled.
 
-**📸 Screenshot 5 — NLB-01 Team-1 status showing 3.0 Gbps with all three adapters active**
+**📸 Screenshot — NLB-01 Team-1 status showing 3.0 Gbps with all three adapters active**
 
 ![NLB-01 Team-1 status showing 3.0 Gbps with all three adapters active](screenshots/Screenshot%20(5).png)
 
-**📸 Screenshot 6 — Redundancy test: continuous ping without packet loss and Team-1 showing 1.0 Gbps**
+**📸 Screenshot — Redundancy test: continuous ping without packet loss and Team-1 showing 1.0 Gbps**
 
 ![Redundancy test: continuous ping without packet loss and Team-1 showing 1.0 Gbps](screenshots/Screenshot%20(6).png)
 
@@ -329,33 +345,14 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 - Confirm that the continuous ping to `10.0.0.1` continues without packet loss during the recorded test after Ethernet 0 and Ethernet 1 are disabled.
 - Confirm that Team-1 reports 1.0 Gbps with Ethernet 2 remaining active.
 
-## ⚠️ Important Notes
-
-- NIC Teaming was configured separately on NLB-01 and NLB-02. Each server has its own team named `Team-1`; the two servers are not members of one shared NIC team.
-- The load-balancing mode used in this lab is **Address Hash**, not Dynamic.
-- All three adapters were selected as active members. No standby adapter was configured.
-- The IP address was assigned to the logical `Team-1` interface, not to the individual physical team members.
-- The initial blank status/details observed on an individual physical adapter was not used as the server's team IP configuration. The static IP settings were applied to the Team-1 interface.
-- The observed 3.0 Gbps and 1.0 Gbps values are the speeds displayed in the Team-1 Status window. They should not be interpreted as a guarantee of single-connection throughput.
-- The redundancy test was performed on NLB-01. Ethernet 0 and Ethernet 1 were disabled while Ethernet 2 remained enabled. The continuous ping to `10.0.0.1` continued without a dropped packet during this test.
-- The test demonstrates connectivity continuity in this lab scenario. It does not prove that every possible adapter, cable, switch, or network failure will be lossless.
-- Disabling the two adapters was a test action. Re-enable them after capturing the required evidence if you want to return NLB-01 to its original three-active-adapter configuration.
-
 ## 🎯 Expected Result
 
-- NLB-01 and NLB-02 each have three network adapters.
-- A separate `Team-1` NIC team is created on each server.
-- Both teams use Switch Independent mode and Address Hash load balancing.
-- All three adapters are active members, with no standby adapter.
-- The NLB-01 team interface is configured with `10.0.0.2/24`, and the NLB-02 team interface is configured with `10.0.0.3/24`.
-- NIC Teaming is enabled on both servers and the Team-1 interface is visible in Server Manager.
-- On NLB-01, the Team-1 status displays 3.0 Gbps with all three adapters active.
-- After Ethernet 0 and Ethernet 1 are disabled, the remaining adapter continues carrying the tested traffic, the continuous ping remains uninterrupted in the recorded test, and the displayed team speed decreases to 1.0 Gbps.
+NLB-01 and NLB-02 each have three network adapters and a separate NIC team named `Team-1`. Both teams use Switch Independent mode, Address Hash load balancing, and no standby adapter. The NLB-01 team interface is configured with `10.0.0.2/24`, while the NLB-02 team interface is configured with `10.0.0.3/24`. Both team interfaces use `10.0.0.1` as the default gateway and preferred DNS server.
 
+On NLB-01, the Team-1 status displays 3.0 Gbps with all three adapters active. After Ethernet 0 and Ethernet 1 are disabled, Ethernet 2 remains active, the continuous ping to `10.0.0.1` continues without packet loss in the recorded test, and the displayed team speed decreases to 1.0 Gbps.
 ## 🌍 Real-World Use Case
 
-A business may configure NIC Teaming on a Windows file server, application server, or virtualization host to reduce dependence on a single network adapter. With multiple active adapters, the server can continue communicating through the remaining team members if an adapter or its network path becomes unavailable. Address Hash can distribute eligible outgoing traffic flows across the team. A production design should also consider independent network paths, switch and VLAN configuration, adapter drivers, monitoring, and the application's bandwidth and availability requirements.
-
+Organizations use NIC Teaming on Windows servers that require resilient network connectivity or traffic distribution across multiple adapters. For example, a business may configure several network adapters in a team on a file server, application server, or virtualization host. If one adapter or its network path becomes unavailable, the remaining active team members can continue carrying network traffic. Address Hash can distribute eligible outgoing traffic flows across the team. In a production environment, administrators must also consider independent network paths, switch and VLAN configuration, adapter drivers, monitoring, and the application's bandwidth and availability requirements.
 ## 📌 Outcome
 
 Created a separate NIC team named `Team-1` on NLB-01 and NLB-02, each using Ethernet 0, Ethernet 1, and Ethernet 2. Configured both teams with Switch Independent mode, Address Hash load balancing, and no standby adapter. Assigned `10.0.0.2/24` to the NLB-01 team interface and `10.0.0.3/24` to the NLB-02 team interface, using `10.0.0.1` as the default gateway and preferred DNS server. On NLB-01, verified a displayed team speed of 3.0 Gbps with all three adapters active. After disabling Ethernet 0 and Ethernet 1, the continuous ping to `10.0.0.1` continued without packet loss and the displayed team speed decreased to 1.0 Gbps, demonstrating connectivity continuity with one team member remaining active.
@@ -371,3 +368,5 @@ This lab provided practical experience with configuring NIC Teaming on Windows S
 ## ✅ Closing
 
 NIC Teaming was successfully configured on both NLB-01 and NLB-02 using Switch Independent mode and Address Hash load balancing. The NLB-01 redundancy test showed that connectivity to the default gateway continued when two of the three team adapters were disabled, while the displayed team speed decreased from 3.0 Gbps to 1.0 Gbps.
+
+---
