@@ -3,8 +3,8 @@
 Hands-on Active Directory and Windows Server labs using **Windows Server 2022** and **VMware Workstation**.  
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
-> **Status:** Labs 1–76 completed
-> **Last updated:** November 29, 2026
+> **Status:** Labs 1–77 documented
+> **Last updated:** November 30, 2026
 
 ---
 
@@ -177,13 +177,13 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | **73** | [Windows Server Failover Clustering](Lab-73-Windows-Server-Failover-Clustering/README.md) | ✅ Completed | Configure a two-node cluster using NODE-1 and NODE-2, validate the configuration, create the Cluster-1 access point, connect shared iSCSI storage, and perform a node shutdown test |
 | **74** | [Cluster Quorum and Disk Witness](Lab-74-Cluster-Quorum-and-Witness/README.md) | ✅ Completed | Create a 1 GB iSCSI disk on DC-01, connect it to NODE-1 and NODE-2, add it to Cluster-1 as a disk witness, and verify cluster status and shared-folder access during a node shutdown test |
 | **75** | [Network Load Balancing (NLB)](Lab-75-Network-Load-Balancing/README.md) | ✅ Completed | Configure a two-host multicast NLB cluster, publish the cluster IP through DNS, and verify IIS host failover when NLB-01 is shut down |
-| **76** | [NIC Teaming Configuration and Load Balancing](Lab-76-NIC-Teaming-Configuration/README.md) | ✅ Completed | Create a separate three-adapter NIC team on NLB-01 and NLB-02 using Switch Independent mode and Address Hash load balancing, assign team interface IP addresses, and verify connectivity continuity after disabling two adapters on NLB-01 |\n| **77** | Storage Replica and Replicated Storage | 📋 Planned | Review replication use cases, prerequisites, and supported configurations |
+| **76** | [NIC Teaming Configuration and Load Balancing](Lab-76-NIC-Teaming-Configuration/README.md) | ✅ Completed | Create a separate three-adapter NIC team on NLB-01 and NLB-02 using Switch Independent mode and Address Hash load balancing, assign team interface IP addresses, and verify connectivity continuity after disabling two adapters on NLB-01 |\n| **77** | [Storage Replica and Replicated Storage](Lab-77-Storage-Replica-and-Replicated-Storage/README.md) | ✅ Completed | Study block-level volume replication, synchronous and asynchronous modes, supported deployment topologies, storage and network prerequisites, edition considerations, and the distinction from DFS Replication; theory and planning only, with no live partnership configured |
 
 ### Phase 15 — Advanced Identity and Certificate Services
 
 | Lab | Title | Status | What it covers |
 |-----|-------|--------|----------------|
-| **77** | Active Directory Certificate Services (AD CS) | 📋 Planned | Explore certificate authorities, certificate templates, enrollment, and revocation |
+| **78** | Active Directory Certificate Services (AD CS) | 📋 Planned | Explore certificate authorities, certificate templates, enrollment, and revocation |
 | **79** | Kerberos Authentication and Troubleshooting | 📋 Planned | Understand ticket-based authentication and investigate common authentication issues |
 | **80** | Active Directory Federation Services (AD FS) | 📋 Planned | Learn federation concepts, prerequisites, and supported lab scenarios |
 | **81** | Active Directory Lightweight Directory Services (AD LDS) | 📋 Planned | Explore application directory instances outside the domain directory |
@@ -315,6 +315,7 @@ Short, focused guides for common Active Directory tasks that complement the main
 - Windows Server Failover Clustering feature installation, configuration validation, two-node cluster creation, cluster access-point configuration, shared iSCSI storage, and basic node shutdown testing
 - Network Load Balancing feature installation, multicast cluster configuration, HTTP and HTTPS port rules, DNS cluster-name resolution, IIS host identification, and host failover verification
 - Windows Server NIC Teaming configuration using Switch Independent mode, Address Hash load balancing, multiple active adapters, team interface IP configuration, and adapter redundancy testing
+- Storage Replica concepts, block-level volume replication, synchronous and asynchronous modes, supported deployment topologies, data and log volume requirements, SMB 3 transport, network latency considerations, and edition limitations (theory and planning; no live replication configured)
 - Screenshot-supported technical documentation
 
 ---
