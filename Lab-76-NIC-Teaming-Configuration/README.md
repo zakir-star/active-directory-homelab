@@ -134,7 +134,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 
 ## ⚙️ Lab Configuration
 
-### Step 1 — Add Two Additional Network Adapters to NLB-01
+### Step 1 — Add One Additional Network Adapter to NLB-01
 
 1. Open VMware Workstation.
 2. Select the `NLB-01` virtual machine and open **VM Settings**.
@@ -144,7 +144,7 @@ Organizations use NIC Teaming on Windows servers that require resilient network 
 6. Sign in and open **Server Manager → Local Server**.
 7. Confirm that the three network adapters are visible.
 
-### Step 2 — Add Two Additional Network Adapters to NLB-02
+### Step 2 — Add One Additional Network Adapter to NLB-02
 
 1. Open VMware Workstation.
 2. Select the `NLB-02` virtual machine and open **VM Settings**.
