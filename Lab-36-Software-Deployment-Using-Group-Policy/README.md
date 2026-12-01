@@ -4,6 +4,37 @@
 
 Deploy VLC Media Player to a domain user through Group Policy Software Installation using the **Published** deployment method. Verify that the application is available from the network installation option on a domain-joined Windows client and installs successfully.
 
+## 📚 Theory
+
+### Group Policy Software Installation (GPSI)
+
+Group Policy Software Installation is a Windows feature that allows administrators to deploy Windows Installer packages (`.msi`) to domain users or computers through Group Policy. The package is stored in a shared network location, and the Group Policy Object (GPO) provides the deployment instructions to the targeted users or computers.
+
+GPSI is commonly used in domain environments to make approved software available centrally, reducing the need to visit each workstation and install applications manually.
+
+### Published vs. Assigned Deployment
+
+Group Policy Software Installation supports two main deployment methods:
+
+- **Published:** Makes an application available to targeted users without installing it automatically. Users can choose to install the application through **Control Panel → Programs and Features → Install a program from the network**. This method is configured under User Configuration.
+- **Assigned:** Assigns an application to users or computers. For users, the application is typically made available at logon and can be installed when the user activates it; for computers, installation occurs during startup. Assigned deployment can be configured under User Configuration or Computer Configuration, depending on the target.
+
+This lab uses the **Published** method, allowing a domain user to select VLC Media Player when it is needed. The Assigned method is demonstrated separately in Lab 37.
+
+### MSI Packages and Network Shares
+
+An MSI package is a Windows Installer database containing the information required to install, maintain, or remove an application. GPSI uses the MSI package to manage the software deployment.
+
+The package must be stored in a network share that the targeted clients can access. In this lab, the folder `E:\Software` is shared as `\\DC-01\Software`. Group Policy must reference the package through its **UNC path** rather than a local drive path, because client computers access the package over the network.
+
+For deployment, targeted users or computers need sufficient share and NTFS permissions to read the MSI package. Granting broad write or change access is not required for clients in a production environment; permissions should follow the principle of least privilege.
+
+### GPO Scope and Client Processing
+
+A software deployment policy applies only to users or computers within the scope of the linked GPO and its security filtering. Because this lab uses User Configuration, the GPO must target the OU containing the intended domain user accounts. The client must be domain-joined, able to contact the domain, and able to reach the software share.
+
+After the policy is configured, Group Policy processing can be refreshed with `gpupdate /force`. The user then accesses the published application from the network installation option in Control Panel. Successful publication does not mean the application is installed automatically; the user initiates the installation.
+
 ## 🖥️ Lab Environment
 
 - 🖥️ **Hypervisor:** VMware Workstation
