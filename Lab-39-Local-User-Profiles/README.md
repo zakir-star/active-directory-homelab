@@ -14,6 +14,36 @@ Understand how Windows creates and maintains separate local user profiles for do
 - 📁 **Desktop Folder:** `My personal`
 - 📂 **C: Drive Folder:** `C:\My personal Document`
 
+## 📚 Theory
+
+### What Is a Local User Profile?
+
+A local user profile is a collection of user-specific files and settings that Windows maintains on a particular computer. When a user signs in for the first time, Windows creates a profile for that account. It stores personal settings and folders such as Desktop, Documents, Downloads, and AppData.
+
+On a typical Windows installation, local profiles are stored under:
+
+`C:\Users\<username>`
+
+For example, the profile for a user named `user_profile1` is normally located under `C:\Users\user_profile1`. The Desktop folder belongs to that user's profile, so files and folders saved there are normally separate from another user's Desktop on the same computer.
+
+### Separate Profiles for Different Domain Users
+
+Even when multiple domain users sign in to the same domain-joined workstation, Windows maintains a separate local profile for each user account. Each profile contains its own user-specific Desktop items, application settings, and personal data.
+
+In this lab, `user_profile1` and `user_profile2` sign in to the same Windows 10 client. The Desktop folder created by `user_profile1` is stored in that user's profile and therefore does not automatically appear on `user_profile2`'s Desktop.
+
+### Profile Folders vs. Folders Outside a User Profile
+
+A folder created inside a user's profile, such as on the Desktop, is associated with that user's profile. A folder created directly under the root of the C: drive, such as `C:\My personal Document`, is outside the individual profile directories.
+
+Whether another user can view, open, or modify that folder depends on its NTFS permissions and the access rights inherited from its parent location. Being outside a user profile does not automatically make a folder shared or accessible to everyone. In this lab, the second domain user is able to create a file in the test folder, demonstrating the permissions present in this lab environment.
+
+### Local Profiles vs. Roaming User Profiles
+
+A local profile is maintained on the individual Windows computer where the user signs in. A roaming user profile, by contrast, is configured with a profile path on a network location so that profile data can be made available across supported domain-joined computers when the user signs in.
+
+This lab demonstrates local profile behavior. The next lab explores Roaming User Profiles and how a centrally stored profile can be used across computers.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Create two domain users
