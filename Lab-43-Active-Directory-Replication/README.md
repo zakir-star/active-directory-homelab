@@ -17,6 +17,50 @@ Configure DNS settings on the two domain controllers, examine the automatically 
 - 🔎 **DC-01 Alternate DNS:** `10.0.0.3`
 - 🧰 **Tools:** Active Directory Sites and Services, Command Prompt
 
+## 📚 Theory
+
+### What Is Active Directory Replication?
+
+Active Directory replication is the process of synchronizing directory changes between domain controllers. When an administrator creates or updates an object—such as a user, group, or Organizational Unit (OU)—on one writable domain controller, that change is replicated to other domain controllers in the domain.
+
+Replication helps keep directory information consistent across the environment. It also allows multiple domain controllers to provide authentication and directory services without relying on a single server.
+
+### Multi-Master Replication
+
+Active Directory uses a multi-master replication model for most directory data. This means that changes can be made on any writable domain controller and then replicated to its replication partners. Replication is not necessarily instantaneous; changes may take time to reach every domain controller depending on the topology, schedule, and network connectivity.
+
+In this lab, `DC-01` and `ADC` are writable domain controllers in the `example.com` domain. The `HR` OU is created on ADC and then checked on DC-01 to demonstrate directory object replication.
+
+### Replication Topology and Connection Objects
+
+Active Directory replication topology describes how domain controllers communicate to exchange directory updates. Within a site, domain controllers replicate through connection objects stored under **NTDS Settings** in Active Directory Sites and Services.
+
+The Knowledge Consistency Checker (KCC) automatically generates and maintains replication connections based on the configured site topology. Administrators can inspect these connections and use **Check Replication Topology** to ask the KCC to recalculate the topology when needed.
+
+This lab examines the automatically generated partner connections under the NTDS Settings of both domain controllers.
+
+### Active Directory Sites and Services
+
+Active Directory Sites and Services is the management console used to represent the physical network structure relevant to directory replication. Sites group IP subnets that have good network connectivity, while site links define how replication occurs between sites.
+
+Both domain controllers in this lab are located in the default site, so the exercise focuses on their replication connections within that site. In larger organizations, correctly designed sites and site links help control replication traffic across network locations.
+
+### DNS and Domain Controller Discovery
+
+DNS is essential for domain controller discovery and Active Directory replication. Domain controllers register DNS records that allow other domain controllers and domain-joined computers to locate directory services. Correct DNS configuration is therefore important before troubleshooting replication.
+
+In this lab, ADC uses its own address, `10.0.0.3`, as preferred DNS and DC-01, `10.0.0.1`, as alternate DNS. DC-01 uses ADC as its alternate DNS server.
+
+### Checking Replication Health
+
+Administrators can use the `repadmin` command-line tool to inspect and troubleshoot Active Directory replication. The command:
+
+`repadmin /replsummary`
+
+provides a summary of replication activity and failures across domain controllers. A zero failure count is a positive health indicator for the replication activity represented in the summary, but it should be considered alongside other diagnostics and monitoring.
+
+The **Replicate Now** action in Active Directory Sites and Services requests replication over a selected connection. This is useful for manually initiating replication during testing or troubleshooting; normal replication is otherwise handled according to the directory's topology and replication schedule.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Configure DNS settings on both domain controllers
