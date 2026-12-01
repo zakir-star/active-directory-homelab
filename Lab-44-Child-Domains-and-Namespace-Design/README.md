@@ -18,6 +18,51 @@ Install a child domain in the existing `example.com` forest, establish `guwahati
 - 🌐 **Child Domain:** `guwahati.example.com`
 - 🧰 **Tools:** Server Manager, Active Directory Users and Computers, Active Directory Domains and Trusts, Active Directory Sites and Services, Command Prompt
 
+## 📚 Theory
+
+### Active Directory Domains and Forests
+
+An Active Directory domain is a logical administrative boundary that stores directory objects such as users, computers, and groups. A forest is the top-level Active Directory structure and can contain one or more domains that share a common schema, configuration, and global catalog.
+
+A forest can contain multiple domain trees. Domains in the same tree share a contiguous DNS namespace, while separate trees in the same forest can use different DNS namespaces.
+
+### What Is a Child Domain?
+
+A child domain is a domain created beneath an existing parent domain in the same forest. Its DNS name extends the parent domain name, forming a hierarchical namespace.
+
+In this lab, `guwahati.example.com` is created as a child of `example.com`. The parent domain remains the forest root domain, while the child domain has its own directory partition and domain-level administration.
+
+Organizations may use child domains when they have specific administrative or operational requirements for separating parts of their directory structure. Creating additional domains also adds complexity, so many environments can use Organizational Units (OUs) within a single domain instead.
+
+### Parent-Child Trust Relationship
+
+When a child domain is created in an existing forest, Active Directory automatically establishes a two-way, transitive trust relationship between the parent and child domains.
+
+- **Two-way:** Authentication requests can flow in both directions, subject to permissions and access controls.
+- **Transitive:** The trust relationship can extend through the forest trust path to other domains in the same forest.
+
+This trust supports authentication across the parent-child domain hierarchy. A trust does not automatically grant users permission to access resources; resource permissions and authorization still determine what users can access.
+
+### Contiguous and Discontiguous DNS Namespaces
+
+A contiguous namespace follows the parent domain's DNS naming hierarchy. In this lab, `guwahati.example.com` extends `example.com`, so the namespace is contiguous.
+
+A discontiguous namespace exists when a separate domain tree in the same forest uses a DNS name that does not extend the forest's existing domain namespace. For example, a forest rooted at `example.com` could also contain a separate tree with the root name `example.net`.
+
+The existing **Namespace Design** section below provides the specific examples discussed in this lab.
+
+### DNS Requirements for Child Domain Deployment
+
+DNS allows domain controllers to locate one another and discover Active Directory services. Before promoting a server as a child domain controller, it must be able to resolve and locate the parent domain and an appropriate parent domain controller.
+
+After promotion, the child domain's DNS infrastructure must support name resolution for its own domain and the parent domain. Correct DNS configuration is essential for domain controller discovery, authentication, and communication across the forest.
+
+### Replication Between Parent and Child Domains
+
+Active Directory replication distributes directory changes between domain controllers. Domain controllers replicate the directory partitions that they share; domain-wide and forest-wide information is replicated according to the relevant partition and replication topology.
+
+Active Directory Sites and Services displays the replication connection objects under **NTDS Settings**. The Knowledge Consistency Checker (KCC) helps generate and maintain the replication topology. In this lab, the automatically generated connections between `CHILD_DOMAIN` and `DC-01` are inspected, and **Replicate Now** is used to initiate replication for verification.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Prepare the child domain server
