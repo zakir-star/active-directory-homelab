@@ -15,6 +15,45 @@ Configure multiple Active Directory sites and associate each site with its corre
 - 🏢 **Sites:** `Head_Office`, `Branch_Office-1`, and `Branch_Office-2`
 - 🧰 **Tools:** Active Directory Sites and Services, Command Prompt
 
+## 📚 Theory
+
+**Active Directory Sites and Services** represents an organization's physical network locations and controls how domain controllers communicate across those locations. Sites are especially useful in environments with multiple offices connected through WAN links, where administrators need to manage authentication traffic and directory replication.
+
+### Key Concepts
+
+- **Active Directory sites:** A site represents a well-connected portion of an IP network. Computers and domain controllers in the same site are generally assumed to have reliable, high-speed connectivity.
+- **IP subnets:** Subnets are associated with Active Directory sites using their network address and prefix length (for example, `10.0.0.0/24`). This mapping helps clients identify their site based on their IP address.
+- **Domain Controller Locator:** When a domain-joined computer needs a domain controller, the DC Locator process uses DNS records and site information to help locate an appropriate domain controller, preferably in the client's own site.
+- **Intra-site replication:** Replication between domain controllers in the same site is designed for well-connected networks and generally uses change notifications to replicate updates efficiently.
+- **Inter-site replication:** Replication between different sites is designed for links that may have limited bandwidth or higher latency. Site-link settings help administrators control replication routing and timing.
+- **Site links:** A site link represents the network connection between two or more Active Directory sites. It defines the transport, cost, replication interval, and schedule used for inter-site replication.
+- **Site-link cost:** Cost is a relative value used by Active Directory when selecting replication routes. Lower-cost routes are preferred over higher-cost routes when choosing between available paths; cost is not a bandwidth measurement.
+- **Replication schedule and interval:** The schedule determines when replication is permitted across a site link, while the interval determines how frequently replication can occur during permitted periods.
+- **Knowledge Consistency Checker (KCC):** The KCC automatically generates and maintains the replication topology by creating connection objects between domain controllers. Administrators can request topology recalculation using **Check Replication Topology**.
+- **Bridgehead server:** A bridgehead server is a domain controller selected to handle inter-site replication for a site and transport. Active Directory can select bridgehead servers automatically, or an administrator can designate preferred servers.
+- **Site-link topology:** Multiple site links can provide alternative replication paths between locations. Active Directory uses site-link costs and the replication topology to determine suitable routes.
+
+### Intra-Site vs. Inter-Site Replication
+
+| Feature | Intra-Site Replication | Inter-Site Replication |
+|---------|------------------------|------------------------|
+| Network assumption | Fast, reliable LAN | WAN or potentially slower links |
+| Main consideration | Rapid update propagation | Controlled replication traffic |
+| Replication control | Change notifications | Site-link schedule and interval |
+| Configuration | Site membership and connection topology | Site links, costs, schedules, and intervals |
+
+### Site Design in This Lab
+
+This lab represents a three-location organization:
+
+| Site | Subnet | Domain Controller |
+|------|--------|-------------------|
+| `Head_Office` | `10.0.0.0/24` | `DC-01` |
+| `Branch_Office-1` | `192.168.1.0/24` | `DC-02` |
+| `Branch_Office-2` | `172.168.1.0/24` | `DC-03` |
+
+The three IP site links define connectivity between the locations. The two links from Head Office use a cost of `60`, a replication interval of `30` minutes, and a schedule from 6:00 AM to 7:00 PM. The branch-to-branch link retains its default settings. The lab also designates `DC-01` as the preferred bridgehead server for IP replication.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Open Active Directory Sites and Services
