@@ -4,6 +4,19 @@
 
 Deploy VLC Media Player to a domain user through Group Policy Software Installation using the **Published** deployment method. Verify that the application is available from the network installation option on a domain-joined Windows client and installs successfully.
 
+## 🖥️ Lab Environment
+
+- 🖥️ **Hypervisor:** VMware Workstation
+- 🏢 **Domain Controller:** Windows Server 2022 — `DC-01`
+- 💻 **Client Machine:** Windows 10 domain-joined client
+- 🌐 **Domain Name:** `example.com`
+- ⚙️ **Deployment Method:** Published
+- 📦 **Application:** VLC Media Player
+- 📁 **Software Folder:** `E:\Software`
+- 🌐 **Shared Folder Path:** `\\DC-01\Software`
+- 📦 **MSI Package:** `vlc-3.0.23-win64.msi`
+- 🌐 **Full UNC Package Path:** `\\DC-01\Software\vlc-3.0.23-win64.msi`
+
 ## 📚 Theory
 
 ### Group Policy Software Installation (GPSI)
@@ -34,19 +47,6 @@ For deployment, targeted users or computers need sufficient share and NTFS permi
 A software deployment policy applies only to users or computers within the scope of the linked GPO and its security filtering. Because this lab uses User Configuration, the GPO must target the OU containing the intended domain user accounts. The client must be domain-joined, able to contact the domain, and able to reach the software share.
 
 After the policy is configured, Group Policy processing can be refreshed with `gpupdate /force`. The user then accesses the published application from the network installation option in Control Panel. Successful publication does not mean the application is installed automatically; the user initiates the installation.
-
-## 🖥️ Lab Environment
-
-- 🖥️ **Hypervisor:** VMware Workstation
-- 🏢 **Domain Controller:** Windows Server 2022 — `DC-01`
-- 💻 **Client Machine:** Windows 10 domain-joined client
-- 🌐 **Domain Name:** `example.com`
-- ⚙️ **Deployment Method:** Published
-- 📦 **Application:** VLC Media Player
-- 📁 **Software Folder:** `E:\Software`
-- 🌐 **Shared Folder Path:** `\\DC-01\Software`
-- 📦 **MSI Package:** `vlc-3.0.23-win64.msi`
-- 🌐 **Full UNC Package Path:** `\\DC-01\Software\vlc-3.0.23-win64.msi`
 
 ## ⚙️ Lab Configuration
 
