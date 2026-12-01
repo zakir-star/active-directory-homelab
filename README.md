@@ -226,45 +226,6 @@ Short, focused guides for common Active Directory tasks that complement the main
 
 > **Note:** Quick AD Administration Tasks are short reference guides, separate from the numbered lab sequence.
 
----
-
-## 🖥️ Lab Environment
-
-| Component | Details |
-|-----------|---------|
-| Hypervisor | VMware Workstation |
-| Domain Controllers | Windows Server 2022 (`DC-01` — `10.0.0.1`, `DC-02` — `10.0.0.3`) |
-| Client Machine | Windows 11 (`CLIENT-01` — `10.0.0.10`) |
-| Domain | `example.com` |
-| Domain Controller FQDNs | `DC-01.example.com`, `DC-02.example.com` |
-| Network | VMware `vmnet0` |
-| Domain User | `user01` |
-| Tools Used | Active Directory Users and Computers (ADUC), Server Manager, Group Policy Management |
-
-### 🗺️ Network Diagram
-
-```text
-+------------------- VMware Workstation -------------------+
-|                                                          |
-|   +----------------------+      +----------------------+ |
-|   | DC-01                |      | DC-02                | |
-|   | Windows Server 2022  |      | Windows Server 2022  | |
-|   | AD DS + DNS          |      | Additional DC + DNS  | |
-|   | IP: 10.0.0.1/24      |      | IP: 10.0.0.3/24      | |
-|   +----------------------+      +----------------------+ |
-|                                                          |
-|   +----------------------+                               |
-|   | CLIENT-01            |                               |
-|   | Windows 11           |                               |
-|   | Domain-joined        |                               |
-|   | IP: 10.0.0.10/24     |                               |
-|   +----------------------+                               |
-|                                                          |
-|   Network: VMware vmnet0                                 |
-+----------------------------------------------------------+
-```
-
----
 
 ## 🚀 How to Follow Along
 
@@ -274,7 +235,6 @@ Short, focused guides for common Active Directory tasks that complement the main
 4. Practice in an isolated lab environment and capture your own evidence.
 5. Items marked **Next** or **Planned** are roadmap items, not completed work.
 
----
 
 ## 🧠 Skills Demonstrated
 
