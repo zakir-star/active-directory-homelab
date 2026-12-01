@@ -14,6 +14,38 @@ Configure Roaming User Profiles for two domain users by assigning a central prof
 - 📁 **Profile Storage Folder:** `E:\Roaming_Profile`
 - 🌐 **Shared Folder:** `\\DC-01\Roaming_Profile`
 
+## 📚 Theory
+
+### What Are Roaming User Profiles?
+
+A Roaming User Profile is a Windows user profile stored on a network share rather than being maintained only on one workstation. When a domain user signs in to a computer configured for roaming profiles, Windows loads the user's profile from the configured network location. At sign-out, Windows synchronizes profile changes back to the central location.
+
+This can help provide a more consistent user environment when employees use different domain-joined computers. Roaming profiles require network connectivity and suitable permissions to the profile share.
+
+### Configuring the Profile Path in Active Directory
+
+An administrator can assign a roaming profile location to a domain user through the **Profile** tab of the user's properties in Active Directory Users and Computers (ADUC). The profile path is typically specified as a UNC network path.
+
+In this lab, both users are configured with:
+
+`\\DC-01\Roaming_Profile\%username%`
+
+The `%username%` environment variable is expanded for each user, allowing Windows to use a separate profile folder for each account instead of storing both users' profile data in one shared folder.
+
+### Central Profile Share and Permissions
+
+The profile share must be available over the network to the computers and users that need to access it. Both share permissions and NTFS permissions affect access to the profile data. They should be planned together so users can access their own profile folders without gaining unnecessary access to other users' data.
+
+This lab sets the share permission for **Everyone** to **Full Control** as a demonstration configuration. This is broad access and should not be copied as a production security recommendation. In a real organization, use appropriately scoped share and NTFS permissions, following Microsoft's recommended roaming-profile permission model and the principle of least privilege.
+
+### Roaming Profiles vs. Local Profiles
+
+A local profile is stored on the individual computer where the user signs in. A roaming profile uses a central network location so profile data can be loaded and synchronized across supported domain-joined computers. The previous lab demonstrated separate local profiles for two users on one client; this lab configures a central profile path and verifies that Windows identifies each user's profile as **Roaming**.
+
+### Considerations and Limitations
+
+Roaming User Profiles are not a complete solution for synchronizing every kind of user data or application setting. Large profiles can increase sign-in and sign-out times, and network or profile-share problems can affect profile loading and synchronization. Administrators should monitor profile size, maintain reliable network access, and consider modern profile-management options where appropriate.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Create and share the roaming profile folder
