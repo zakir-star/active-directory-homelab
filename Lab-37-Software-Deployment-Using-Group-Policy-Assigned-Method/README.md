@@ -19,6 +19,45 @@ Deploy Notepad++ to domain users through Group Policy Software Installation usin
 - 📦 **MSI Package:** `npp.8.9.6.2.Installer.x64.msi`
 - 🌐 **Full UNC Package Path:** `\\DC-01\Software\npp.8.9.6.2.Installer.x64.msi`
 
+## 📚 Theory
+
+### Group Policy Software Installation (GPSI)
+
+Group Policy Software Installation is a Windows feature that enables administrators to deploy Windows Installer (`.msi`) applications to domain users or computers through Group Policy. The MSI package is stored in a shared network location, while a Group Policy Object (GPO) defines which users or computers receive the software deployment policy.
+
+This provides centralized software deployment and helps administrators maintain consistent application availability across domain-joined systems.
+
+### Assigned Deployment Method
+
+The **Assigned** method makes an application available to the users or computers targeted by a GPO. Depending on whether the package is assigned under User Configuration or Computer Configuration, deployment is processed in the corresponding user or computer policy context.
+
+In this lab, Notepad++ is assigned through **User Configuration** to users in the `IT` OU. The package's Deployment option **Install this application at logon** is enabled, so the installation is processed when a targeted user signs in and the client applies the policy. The first installation can take some time while Windows processes the package.
+
+### Published vs. Assigned Deployment
+
+Group Policy Software Installation provides two common deployment methods:
+
+- **Published:** Makes an application available to targeted users so they can choose to install it through **Control Panel → Programs and Features → Install a program from the network**. It does not automatically install the application.
+- **Assigned:** Assigns an application to targeted users or computers through policy. In this lab, the user-assigned package is configured to install at user logon, rather than requiring the user to select it from the network installation list.
+
+Lab 36 demonstrated the Published method with VLC Media Player. This lab demonstrates the Assigned method with Notepad++.
+
+### MSI Packages, UNC Paths, and Permissions
+
+An MSI package contains installation information used by the Windows Installer service. The package must be stored in a network share that the targeted clients can access.
+
+This lab reuses the `E:\Software` folder shared as `\\DC-01\Software`. The package is referenced in Group Policy by its full **UNC path**:
+
+`\\DC-01\Software\npp.8.9.6.2.Installer.x64.msi`
+
+A UNC path allows domain clients to locate the package over the network; a local path such as `E:\Software` on the server would not identify the package location on a client. Targeted users and computers need the appropriate read access to the share and its NTFS folder so the installer can be accessed. Production environments should use narrowly scoped permissions and the principle of least privilege.
+
+### GPO Scope and Policy Processing
+
+A software deployment GPO must be linked where the intended user or computer accounts are located, and its security filtering must allow the intended targets to apply it. Because this lab uses User Configuration, the `Deploy_Software_Notepad++` GPO is linked directly to the `IT` OU containing the targeted users.
+
+The client must be domain-joined, able to contact a domain controller, and able to access the software share. After configuring the GPO, policy can be refreshed with `gpupdate /force`; the assigned installation is then processed at user logon as configured in the package's Deployment options.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Download and store the Notepad++ MSI package
