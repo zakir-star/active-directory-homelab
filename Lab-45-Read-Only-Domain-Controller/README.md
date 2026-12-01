@@ -19,6 +19,30 @@ Pre-create and deploy a Read-Only Domain Controller (RODC) in the existing `exam
 - 👥 **Security Group:** `IT_Users_Group`
 - 🧰 **Tools:** Server Manager, Active Directory Users and Computers, Active Directory Domain Services Configuration Wizard
 
+## 📚 Theory
+
+A **Read-Only Domain Controller (RODC)** is a domain controller that hosts a read-only copy of the Active Directory Domain Services database. It is designed mainly for branch offices or locations where physical security and local IT support may be limited.
+
+### Key Concepts
+
+- **Read-only directory database:** An RODC allows users and computers to authenticate and access directory information, but changes to Active Directory objects cannot be written to its local directory database.
+- **One-way replication:** An RODC receives directory updates from a writable domain controller. It does not replicate locally originated directory changes back to writable domain controllers.
+- **Delegated RODC administration:** During pre-creation or deployment, an administrator can assign a selected domain user or group permission to administer the RODC. This delegation does not grant Domain Admin privileges or permission to modify the domain directory.
+- **Password Replication Policy (PRP):** PRP controls which users' and computers' credentials may be cached on an RODC. Administrators can allow or deny credential caching based on the organization's security requirements.
+- **Credential caching:** Caching permitted credentials can help users authenticate at a branch office when a writable domain controller is unavailable. Credentials that are not permitted for caching must be validated by a writable domain controller.
+- **Read-only DNS and Global Catalog:** An RODC can provide DNS and Global Catalog services while keeping its directory data read-only. In this lab, the RODC is reported as **Read-only, GC**.
+- **Pre-staging:** An RODC computer account can be created in Active Directory before server promotion. This allows deployment settings and delegated administration to be prepared centrally on a writable domain controller.
+
+### RODC vs. Writable Domain Controller
+
+| Feature | Writable Domain Controller | RODC |
+|---------|-----------------------------|------|
+| Active Directory database | Read/write | Read-only |
+| Directory changes | Can originate and replicate changes | Cannot originate directory changes |
+| Replication | Sends and receives directory updates | Receives updates from writable DCs |
+| Credential caching | Stores domain credentials | Caches only credentials permitted by PRP |
+| Delegated local administration | Supported through administrative permissions | Supports delegated RODC administration without granting Domain Admin rights |
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Prepare the RODC server
