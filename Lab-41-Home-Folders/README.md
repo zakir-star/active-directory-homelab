@@ -16,6 +16,45 @@ Configure individual Home Folders for two domain users through Active Directory 
 - 🌐 **Shared Folder:** `\\DC-01\Home_Folder`
 - 💽 **Mapped Drive Letter:** `H:`
 
+## 📚 Theory
+
+### What Are Home Folders?
+
+A Home Folder is a personal storage location assigned to a user account. In an Active Directory domain, an administrator can configure a Home Folder through the **Profile** tab in Active Directory Users and Computers (ADUC). The folder is commonly hosted on a file server and accessed by the user through a mapped network drive.
+
+Home Folders provide users with a consistent location for storing personal work files, while allowing administrators to manage storage centrally.
+
+### Mapping a Home Folder to a Network Drive
+
+When configuring a Home Folder in ADUC, an administrator selects a drive letter and specifies a UNC path to the user's folder. When the user signs in, Windows maps that network location to the selected drive letter, making it accessible through File Explorer.
+
+In this lab, both users are assigned drive letter `H:` with the path:
+
+`\\DC-01\Home_Folder\%username%`
+
+The `%username%` variable is replaced with the signed-in user's account name, so each user receives an individual folder under the shared `Home_Folder` directory.
+
+### Centralized Storage and User-Specific Folders
+
+Home Folders are stored on a network share rather than only on the local workstation. This allows user files to be centrally stored and managed on a server. The configured path separates each user's data into an individual directory, for example:
+
+- `\\DC-01\Home_Folder\user01`
+- `\\DC-01\Home_Folder\user02`
+
+The mapped drive letter can be the same for different users because it points to each user's own configured path.
+
+### Share and NTFS Permissions
+
+Access to a Home Folder depends on both share permissions and NTFS permissions on the server. These permissions should be configured so that users can access and manage their own folders without being able to access other users' private data unnecessarily.
+
+This lab uses **Everyone: Full Control** as its share permission for demonstration. That setting alone does not provide user-folder privacy; NTFS permissions must also be configured appropriately. In production, use a carefully scoped permission model and the principle of least privilege rather than granting broad access.
+
+### Home Folders vs. Roaming User Profiles
+
+A Home Folder is primarily a network location for a user's personal files, typically accessed through a mapped drive. A Roaming User Profile stores profile data and settings on a central network location so Windows can load and synchronize the profile across supported domain-joined computers.
+
+The previous lab demonstrated Roaming User Profiles. This lab focuses on assigning a separate network Home Folder to each domain user.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Create and share the Home_Folder directory
