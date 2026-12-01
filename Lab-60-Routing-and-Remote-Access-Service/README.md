@@ -13,22 +13,6 @@ Install and configure the Routing and Remote Access Service (RRAS) on a Windows 
 - 🖥️ **Routing Server:** `DC-Router`
 - 🖥️ **Domain Controller 2:** `DC-02` (promoted as an additional domain controller)
 
-### Network Configuration
-
-| Server | Network Adapter | IP Address | Subnet Mask | Default Gateway | Preferred DNS | Alternate DNS |
-|---|---|---|---|---|---|---|
-| `DC-01` | Ethernet | `10.0.0.1` | `255.255.255.0` | `10.0.0.2` | `10.0.0.1` | `192.168.1.2` |
-| `DC-Router` | Adapter 1 | `10.0.0.2` | `255.255.255.0` | — | — | — |
-| `DC-Router` | Adapter 2 | `192.168.1.1` | `255.255.255.0` | — | — | — |
-| `DC-02` | Ethernet | `192.168.1.2` | `255.255.255.0` | `192.168.1.1` | `10.0.0.1` | `192.168.1.2` |
-
-- **Subnet 1:** `10.0.0.0/24`
-- **Subnet 2:** `192.168.1.0/24`
-
-**📸 Screenshot — Static IP configuration on the servers**
-
-![Static IP configuration](screenshots/Screenshot%20(2).png)
-
 ## 📚 Theory
 
 **Routing and Remote Access Service (RRAS)** is a Windows Server role service that provides routing and remote-access capabilities. In this lab, RRAS is used for **LAN Routing**, allowing devices on two different IPv4 subnets to communicate through a Windows Server configured with two network adapters.
@@ -68,6 +52,22 @@ The routing server, `DC-Router`, has one interface in each subnet:
 - The default gateway on `DC-01` is `10.0.0.2`.
 - The default gateway on `DC-02` is `192.168.1.1`.
 - Traffic between the two networks passes through `DC-Router`.
+
+### Network Configuration
+
+| Server | Network Adapter | IP Address | Subnet Mask | Default Gateway | Preferred DNS | Alternate DNS |
+|---|---|---|---|---|---|---|
+| `DC-01` | Ethernet | `10.0.0.1` | `255.255.255.0` | `10.0.0.2` | `10.0.0.1` | `192.168.1.2` |
+| `DC-Router` | Adapter 1 | `10.0.0.2` | `255.255.255.0` | — | — | — |
+| `DC-Router` | Adapter 2 | `192.168.1.1` | `255.255.255.0` | — | — | — |
+| `DC-02` | Ethernet | `192.168.1.2` | `255.255.255.0` | `192.168.1.1` | `10.0.0.1` | `192.168.1.2` |
+
+- **Subnet 1:** `10.0.0.0/24`
+- **Subnet 2:** `192.168.1.0/24`
+
+**📸 Screenshot — Static IP configuration on the servers**
+
+![Static IP configuration](screenshots/Screenshot%20(2).png)
 
 ## ⚙️ Lab Configuration
 
