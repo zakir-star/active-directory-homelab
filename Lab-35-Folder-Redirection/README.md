@@ -17,6 +17,51 @@ Configure Folder Redirection through Group Policy so that the Documents folder o
 - 🌐 **Share Path:** `\\DC-01\Redirected_Root_Folder`
 - 📂 **Redirected Folder:** Documents
 
+## 📚 Theory
+
+### 1. Understanding Folder Redirection
+
+**Folder Redirection** is a Group Policy feature that changes the location of selected folders in a user's Windows profile. Instead of keeping a folder only on the local computer, Windows can redirect it to a shared network location. This allows user data to be stored centrally and can make it available when the user signs in to another domain-joined computer that can access the network location.
+
+Common folders that can be redirected include Documents, Desktop, Pictures, and other supported profile folders. The folder selected in this lab is **Documents**.
+
+### 2. Folder Redirection Through Group Policy
+
+Folder Redirection is configured under **User Configuration → Policies → Windows Settings → Folder Redirection** in a Group Policy Object (GPO). Because it is a user policy, it applies to users within the GPO's scope, subject to security filtering, permissions, and normal Group Policy processing.
+
+In this lab, the **Folder_Redirection_GPO** is linked to the **IT** OU and its Security Filtering targets **IT_Users_Group**. The user account must be in the targeted group and the GPO must be readable and applicable for the setting to take effect.
+
+### 3. Basic and Advanced Folder Redirection
+
+Folder Redirection provides two main targeting approaches:
+
+- **Basic — Redirect everyone's folder to the same location:** Users covered by the policy are redirected using the same configured root path, with Windows creating an individual folder for each user when that option is selected.
+- **Advanced — Specify locations for various user groups:** Different security groups can be directed to different network locations.
+
+This lab uses **Basic** redirection and the **Create a folder for each user under the root path** option. The configured root path is **\\\\DC-01\\Redirected_Root_Folder**.
+
+### 4. Network Share and Folder Permissions
+
+The redirected folder must be hosted at a network location that the intended users can reach. Share permissions and NTFS permissions work together to control access to the data. Permissions must allow Windows to create and use each user's redirected folder while preventing unauthorized users from accessing other users' data.
+
+In this lab, the root folder is hosted on **DC-01**, and the share permissions are customized for **IT_Users_Group**. The configured permission on the root folder allows users to create their own folders at that level.
+
+### 5. Applying and Verifying Folder Redirection
+
+After the GPO is configured, the client must process the user policy. Administrators can request a Group Policy refresh with:
+
+```cmd
+gpupdate /force
+```
+
+A sign-out and subsequent sign-in may be required for user policy changes to take effect. The folder's **Properties → Location** tab can be used to check whether the Documents folder points to the redirected network location. The corresponding user-specific folder can also be checked on the file server.
+
+### 6. Policy Removal and Returning Folders to the Local Profile
+
+Folder Redirection includes settings that control what happens when the policy is removed. Depending on the selected option, redirected data can remain at the network location or be moved back to the local user profile. The choice should be made deliberately because it affects where users' files are stored after the policy no longer applies.
+
+In this lab, **Redirect the folder back to the local userprofile location when policy is removed** is selected. This records the intended behavior if the Folder Redirection policy is later removed.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Create the shared root folder
