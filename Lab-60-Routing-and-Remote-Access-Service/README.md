@@ -29,6 +29,46 @@ Install and configure the Routing and Remote Access Service (RRAS) on a Windows 
 
 ![Static IP configuration](screenshots/Screenshot%20(2).png)
 
+## 📚 Theory
+
+**Routing and Remote Access Service (RRAS)** is a Windows Server role service that provides routing and remote-access capabilities. In this lab, RRAS is used for **LAN Routing**, allowing devices on two different IPv4 subnets to communicate through a Windows Server configured with two network adapters.
+
+### Key Concepts
+
+- **Routing:** Routing is the process of forwarding IP packets between different IP networks. A router examines the destination IP address and uses its routing table to determine the next hop or outgoing interface.
+- **RRAS:** RRAS provides Windows Server with software-based routing and remote-access capabilities. Depending on the selected configuration, it can support LAN routing, NAT, VPN access, and other remote-access functions.
+- **LAN Routing:** LAN Routing enables a Windows Server to forward traffic between connected network interfaces. It is used to connect separate internal subnets without requiring all systems to be on the same network.
+- **Dual-homed server:** A dual-homed server has two network interfaces connected to different networks. In this lab, `DC-Router` connects the `10.0.0.0/24` and `192.168.1.0/24` subnets.
+- **Default gateway:** A default gateway is the router interface a host uses to reach destinations outside its local subnet. Each domain controller uses the IP address of the `DC-Router` interface on its own subnet as its gateway.
+- **Routing table:** The routing table contains destination networks and the routes used to reach them. The directly connected networks are available through the router's respective interfaces.
+- **IP forwarding:** For communication between subnets to work, the routing server must forward packets between its interfaces. RRAS LAN Routing provides this routing functionality.
+- **Static IP configuration:** Servers providing routing and infrastructure services should use stable IP addresses so that hosts can consistently reach the correct router and servers.
+- **Connectivity testing:** Ping uses ICMP Echo messages to test IP-level reachability. Successful ping tests across the two subnets provide evidence that routing is working, but do not by themselves verify DNS resolution or Active Directory service health.
+
+### LAN Routing vs. NAT vs. VPN
+
+| Feature | LAN Routing | Network Address Translation (NAT) | Virtual Private Network (VPN) |
+|---------|--------------|-----------------------------------|-------------------------------|
+| Main purpose | Route traffic between networks | Translate private and public IP addresses | Provide secure remote connectivity over another network |
+| Typical use | Connect internal subnets | Allow private hosts to access external networks using translated addresses | Connect remote users or sites to a private network |
+| Address handling | Routes packets between networks | Modifies source or destination IP information | Uses a tunnel to carry network traffic |
+| Used in this lab | Yes | No | No |
+
+### Network Topology in This Lab
+
+The routing server, `DC-Router`, has one interface in each subnet:
+
+| Device | Interface / Role | IP Address | Connected Network |
+|--------|------------------|------------|-------------------|
+| `DC-01` | Domain Controller | `10.0.0.1/24` | `10.0.0.0/24` |
+| `DC-Router` | Adapter 1 | `10.0.0.2/24` | `10.0.0.0/24` |
+| `DC-Router` | Adapter 2 | `192.168.1.1/24` | `192.168.1.0/24` |
+| `DC-02` | Domain Controller | `192.168.1.2/24` | `192.168.1.0/24` |
+
+- The default gateway on `DC-01` is `10.0.0.2`.
+- The default gateway on `DC-02` is `192.168.1.1`.
+- Traffic between the two networks passes through `DC-Router`.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Configure the network adapters
