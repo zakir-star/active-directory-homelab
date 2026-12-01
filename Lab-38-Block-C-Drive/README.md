@@ -15,6 +15,32 @@ Use Group Policy to prevent targeted domain users from accessing the C: drive th
 - ⚙️ **Policy:** Prevent access to drives from My Computer
 - 🚫 **Drive Restriction:** Restrict C drive only
 
+## 📚 Theory
+
+### Group Policy and Administrative Templates
+
+Group Policy allows administrators to centrally manage user and computer settings in an Active Directory domain. Administrative Templates provide policy settings that control Windows components and user-interface behavior. A configured policy is stored in a Group Policy Object (GPO), which is linked to a domain, site, or Organizational Unit (OU) and processed by the users or computers within its scope.
+
+This lab uses a user-based Administrative Template policy under the File Explorer settings.
+
+### Prevent Access to Drives from My Computer
+
+The **Prevent access to drives from My Computer** policy controls whether users can browse selected drives through File Explorer's **This PC / My Computer** interface. When enabled, an administrator can choose which drive or drives to restrict, including the C: drive only.
+
+In this lab, the policy is enabled and configured with **Restrict C drive only**. Users targeted by the GPO receive a restriction message when they attempt to open the C: drive through the specified File Explorer view.
+
+### What This Policy Does — and Does Not Do
+
+This setting is an interface-level restriction. It prevents access to selected drives through File Explorer's This PC / My Computer view, but it is not a replacement for NTFS permissions or a complete security boundary. It does not guarantee that users are prevented from accessing files through every other method, such as a direct path or an application.
+
+For actual data protection, administrators should configure appropriate NTFS permissions and apply least-privilege access. The Group Policy restriction can be used as an additional usability or administrative control, not as the sole method of securing data.
+
+### GPO Scope and Policy Refresh
+
+Because this is a User Configuration policy, the GPO must apply to the intended user accounts. In this lab, the `block_C_drive` GPO is linked to the `IT` OU. The client must process the policy while signed in with a targeted domain user.
+
+Group Policy can be refreshed manually with `gpupdate /force`. After the update, the user can check the result in File Explorer by navigating to This PC and attempting to open the restricted drive.
+
 ## ⚙️ Lab Configuration
 
 ### Step 1 — Create and link the GPO
