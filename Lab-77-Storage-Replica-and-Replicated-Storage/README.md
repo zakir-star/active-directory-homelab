@@ -145,7 +145,7 @@ Storage Replica must therefore be used alongside an independent backup and recov
 
 **📸 Screenshot 1 — NLB-01 data and log disks initialized, formatted, and assigned drive letters**
 
-[Screenshot 1](screenshots/Screenshot%20(1).png)
+![NLB-01 data and log disks initialized, formatted, and assigned drive letters](screenshots/Screenshot%20(1).png)
 
 ### Step 2 — Add and Prepare the Virtual Disks on NLB-02
 
@@ -166,7 +166,7 @@ Storage Replica must therefore be used alongside an independent backup and recov
 
 **📸 Screenshot 2 — NLB-02 data and log disks initialized, formatted, and assigned drive letters**
 
-[Screenshot 2](screenshots/Screenshot%20(2).png)
+![NLB-02 data and log disks initialized, formatted, and assigned drive letters](screenshots/Screenshot%20(2).png)
 
 ### Step 3 — Install Storage Replica on Both Servers
 
@@ -180,7 +180,7 @@ Storage Replica must therefore be used alongside an independent backup and recov
 
 **📸 Screenshot 3 — Storage Replica feature installed on NLB-01 and NLB-02**
 
-[Screenshot 3](screenshots/Screenshot%20(3).png)
+![Storage Replica feature installed on NLB-01 and NLB-02](screenshots/Screenshot%20(3).png)
 
 ### Step 4 — Create a Folder for the Topology Report on NLB-01
 
@@ -216,7 +216,7 @@ Storage Replica must therefore be used alongside an independent backup and recov
 
 **📸 Screenshot 4 — Test-SRTopology report generated on NLB-01**
 
-[Screenshot 4](screenshots/Screenshot%20(4).png)
+![Test-SRTopology report generated on NLB-01](screenshots/Screenshot%20(4).png)
 
 ### Step 6 — Create the Storage Replica Partnership
 
@@ -246,7 +246,7 @@ Storage Replica must therefore be used alongside an independent backup and recov
 
 **📸 Screenshot 5 — Storage Replica partnership and primary status on NLB-01 and NLB-02**
 
-[Screenshot 5](screenshots/Screenshot%20(5).png)
+![Storage Replica partnership and primary status on NLB-01 and NLB-02](screenshots/Screenshot%20(5).png)
 
 ### Step 7 — Monitor Replication Using Performance Monitor
 
@@ -269,7 +269,7 @@ Storage Replica must therefore be used alongside an independent backup and recov
 
 **📸 Screenshot 6 — Storage Replica Statistics in Report view while data is replicating**
 
-[Screenshot 6](screenshots/Screenshot%20(6).png)
+![Storage Replica Statistics in Report view while data is replicating](screenshots/Screenshot%20(6).png)
 
 ### Step 8 — Verify the Replicated Data on NLB-02
 
@@ -306,7 +306,7 @@ Storage Replica must therefore be used alongside an independent backup and recov
 
 **📸 Screenshot 7 — Set-SRPartnership command and NLB-02 showing IsPrimary True**
 
-[Screenshot 7](screenshots/Screenshot%20(7).png)
+![Set-SRPartnership command and NLB-02 showing IsPrimary True](screenshots/Screenshot%20(7).png)
 
 ### Step 10 — Verify the Replicated Data After the Role Switch
 
@@ -319,7 +319,7 @@ Storage Replica must therefore be used alongside an independent backup and recov
 
 **📸 Screenshot 8 — Replicated folders visible on NLB-02 and the former source volume unavailable on NLB-01**
 
-[Screenshot 8](screenshots/Screenshot%20(8).png)
+![Replicated folders visible on NLB-02 and the former source volume unavailable on NLB-01](screenshots/Screenshot%20(8).png)
 
 ## 🔎 Verification
 
