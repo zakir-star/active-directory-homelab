@@ -4,7 +4,7 @@ Hands-on Active Directory and Windows Server labs using **Windows Server 2022** 
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
 > **Status:** Labs 1–77 documented
-> **Last updated:** December 1, 2026
+> **Last updated:** December 6, 2026
 
 ---
 
@@ -181,22 +181,24 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 
 | Lab | Title | Status | What it covers |
 |-----|-------|--------|----------------|
-| **78** | Active Directory Certificate Services (AD CS) | 📋 Planned | Explore certificate authorities, certificate templates, enrollment, and revocation |
-| **79** | Kerberos Authentication and Troubleshooting | 📋 Planned | Understand ticket-based authentication and investigate common authentication issues |
-| **80** | Active Directory Federation Services (AD FS) | 📋 Planned | Learn federation concepts, prerequisites, and supported lab scenarios |
-| **81** | Active Directory Lightweight Directory Services (AD LDS) | 📋 Planned | Explore application directory instances outside the domain directory |
-| **82** | Active Directory Rights Management Services (AD RMS) | 📋 Planned | Understand information-protection concepts and the role's prerequisites |
-| **83** | Active Directory Auditing and Certificate-Based Authentication | 📋 Planned | Configure selected audit policies and explore certificate-based authentication using certificates issued in the AD CS lab; focus on auditing and authentication use cases rather than repeating CA and certificate-template setup |
+| **78** | Active Directory Certificate Services (AD CS) — CA Installation and Computer Certificate Enrollment | 🚧 In Progress | Install and configure the Certification Authority on DC-01, then enroll and verify a computer certificate for the domain-joined client |
+| **79** | AD CS — User Certificate Enrollment | 🔜 Next | Enroll a certificate for a domain user and verify the issued certificate |
+| **80** | AD CS — IIS HTTPS Certificate Enrollment and Configuration | 📋 Planned | Enroll an IIS server certificate from the lab CA, configure an HTTPS binding, and verify secure website access |
+| **81** | Kerberos Authentication and Troubleshooting | 📋 Planned | Understand ticket-based authentication and investigate common authentication issues |
+| **82** | Active Directory Federation Services (AD FS) | 📋 Planned | Learn federation concepts, prerequisites, and supported lab scenarios |
+| **83** | Active Directory Lightweight Directory Services (AD LDS) | 📋 Planned | Explore application directory instances outside the domain directory |
+| **84** | Active Directory Rights Management Services (AD RMS) | 📋 Planned | Understand information-protection concepts and the role's prerequisites |
+| **85** | Active Directory Auditing | 📋 Planned | Configure selected audit policies and review security-related Active Directory events |
 
 ### Phase 16 — Server Operations and Maintenance
 
 | Lab | Title | Status | What it covers |
 |-----|-------|--------|----------------|
-| **84** | Windows Server Update Services (WSUS) | 📋 Planned | Explore update synchronization, approvals, and client update management |
-| **85** | Server Core and Remote Administration | 📋 Planned | Compare Server Core with Desktop Experience and manage a server remotely |
-| **86** | PowerShell for Windows Server Administration | 📋 Planned | Use PowerShell to inspect services, roles, users, and system configuration |
-| **87** | Event Viewer and Performance Monitoring | 📋 Planned | Use event logs, Performance Monitor, and Resource Monitor to investigate issues |
-| **88** | Server Role Maintenance, Migration, and Troubleshooting | 📋 Planned | Review role servicing, migration planning, and structured troubleshooting |
+| **86** | Windows Server Update Services (WSUS) | 📋 Planned | Explore update synchronization, approvals, and client update management |
+| **87** | Server Core and Remote Administration | 📋 Planned | Compare Server Core with Desktop Experience and manage a server remotely |
+| **88** | PowerShell for Windows Server Administration | 📋 Planned | Use PowerShell to inspect services, roles, users, and system configuration |
+| **89** | Event Viewer and Performance Monitoring | 📋 Planned | Use event logs, Performance Monitor, and Resource Monitor to investigate issues |
+| **90** | Server Role Maintenance, Migration, and Troubleshooting | 📋 Planned | Review role servicing, migration planning, and structured troubleshooting |
 
 ### Phase 17 — Additional Windows Server Infrastructure Services
 
@@ -204,13 +206,12 @@ These topics focus on Windows Server roles and infrastructure features rather th
 
 | Lab | Title | Status | What it covers |
 |-----|-------|--------|----------------|
-| **89** | IP Address Management (IPAM) | 📋 Planned | Explore centralized management and monitoring of supported DHCP and DNS infrastructure |
-| **90** | Network Policy Server (NPS) and RADIUS | 📋 Planned | Understand network policy, RADIUS authentication, and supported test scenarios |
-| **91** | DirectAccess and Remote Connectivity Concepts | 📋 Planned | Learn DirectAccess purpose, prerequisites, and how it differs from the remote-access VPN lab; focus on architecture and comparison rather than repeating VPN configuration |
-| **92** | IPv6 Configuration on Windows Server | 📋 Planned | Configure and verify IPv6 settings in an isolated Windows Server lab |
-| **93** | DNSSEC | 📋 Planned | Explore DNSSEC signing, validation, and prerequisites |
-| **94** | DHCP Troubleshooting, Backup, and Migration | 📋 Planned | Investigate lease and scope issues and practice supported backup/restore or migration workflows |
-
+| **91** | IP Address Management (IPAM) | 📋 Planned | Explore centralized management and monitoring of supported DHCP and DNS infrastructure |
+| **92** | Network Policy Server (NPS) and RADIUS | 📋 Planned | Understand network policy, RADIUS authentication, and supported test scenarios |
+| **93** | DirectAccess and Remote Connectivity Concepts | 📋 Planned | Learn DirectAccess purpose, prerequisites, and how it differs from the remote-access VPN lab; focus on architecture and comparison rather than repeating VPN configuration |
+| **94** | IPv6 Configuration on Windows Server | 📋 Planned | Configure and verify IPv6 settings in an isolated Windows Server lab |
+| **95** | DNSSEC | 📋 Planned | Explore DNSSEC signing, validation, and prerequisites |
+| **96** | DHCP Troubleshooting, Backup, and Migration | 📋 Planned | Investigate lease and scope issues and practice supported backup/restore or migration workflows |
 ---
 
 ## 🛠️ Quick AD Administration Tasks
@@ -280,6 +281,7 @@ Short, focused guides for common Active Directory tasks that complement the main
 - Network Load Balancing feature installation, multicast cluster configuration, HTTP and HTTPS port rules, DNS cluster-name resolution, IIS host identification, and host failover verification
 - Windows Server NIC Teaming configuration using Switch Independent mode, Address Hash load balancing, multiple active adapters, team interface IP configuration, and adapter redundancy testing
 - Windows Server Storage Replica installation on two hosts, matching GPT data and log volume preparation, topology validation with Test-SRTopology, server-to-server replication partnership creation, replication monitoring with Performance Monitor, and primary-source switching with replicated-data verification
+- Active Directory Certificate Services installation and Certification Authority configuration on DC-01, with computer certificate enrollment for a domain-joined client (Lab 78 in progress)
 - Screenshot-supported technical documentation
 
 ---
