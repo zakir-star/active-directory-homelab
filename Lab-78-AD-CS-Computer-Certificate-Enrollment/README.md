@@ -172,7 +172,7 @@ A certificate is only suitable for a particular use when its subject, extensions
 
 **📸 Screenshot 2 — Enterprise Root CA configuration summary on DC-01**
 
-![Enterprise Root CA configuration summary on DC-01](screenshots/Screenshot%20(2).png)
+![Enterprise Root CA configuration summary on DC-01](screenshots/Screenshot%20(14).png)
 
 ### Step 3 — Configure CES and CEP Separately
 
@@ -192,7 +192,7 @@ A certificate is only suitable for a particular use when its subject, extensions
 
 **📸 Screenshot 3 — CES and CEP role services configured on DC-01**
 
-![CES and CEP role services configured on DC-01](screenshots/Screenshot%20(3).png)
+![CES and CEP role services configured on DC-01](screenshots/Screenshot%20(25).png)
 
 ### Step 4 — Verify the Certification Authority
 
@@ -206,7 +206,7 @@ This provides the initial CA state before configuring computer certificate enrol
 
 **📸 Screenshot 4 — Certification Authority console showing Certificate Templates and no issued client certificates initially**
 
-![Certification Authority console showing Certificate Templates and no issued client certificates initially](screenshots/Screenshot%20(4).png)
+![Certification Authority console showing Certificate Templates and no issued client certificates initially](screenshots/Screenshot%20(28).png)
 
 ### Step 5 — Create and Link the Computer Cert GPO
 
@@ -237,7 +237,7 @@ This provides the initial CA state before configuring computer certificate enrol
 
 **📸 Screenshot 5 — Computer Cert GPO with Certificate Services Client Auto-Enrollment enabled**
 
-![Computer Cert GPO with Certificate Services Client Auto-Enrollment enabled](screenshots/Screenshot%20(5).png)
+![Computer Cert GPO with Certificate Services Client Auto-Enrollment enabled](screenshots/Screenshot%20(30).png)
 
 ### Step 6 — Create an Automatic Certificate Request Using the Computer Template
 
@@ -252,7 +252,7 @@ This provides the initial CA state before configuring computer certificate enrol
 
 **📸 Screenshot 6 — Automatic Certificate Request configured with the Computer template**
 
-![Automatic Certificate Request configured with the Computer template](screenshots/Screenshot%20(6).png)
+![Automatic Certificate Request configured with the Computer template](screenshots/Screenshot%20(33).png)
 
 ### Step 7 — Update Group Policy on DC-01 and CLIENT-01
 
@@ -297,7 +297,7 @@ This provides the initial CA state before configuring computer certificate enrol
 
 **📸 Screenshot 7 — CLIENT-01 computer certificate showing the issued-to and issued-by details**
 
-![CLIENT-01 computer certificate showing the issued-to and issued-by details](screenshots/Screenshot%20(7).png)
+![CLIENT-01 computer certificate showing the issued-to and issued-by details](screenshots/Screenshot%20(42).png)
 
 ### Step 9 — Verify Certificate Issuance on DC-01
 
@@ -369,4 +369,3 @@ Verifying the certificate from both sides—the Local Computer certificate store
 
 The AD CS installation and computer certificate enrollment exercise was completed successfully. DC-01 is operating as the lab's Enterprise Root CA, and CLIENT-01 received and verified its computer certificate through the configured Group Policy enrollment process.
 
-**Lab 78 Completed — Mission Accomplished!**
