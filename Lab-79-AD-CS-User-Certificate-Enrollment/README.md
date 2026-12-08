@@ -83,10 +83,6 @@ This differs from the **Local Computer** certificate store used to inspect certi
 4. Select **Manage** to open the Certificate Templates console.
 5. Locate the built-in **User** template.
 
-**📸 Screenshot 1 — Certificate Templates console showing the built-in User template**
-
-![Certificate Templates console showing the built-in User template](screenshots/Screenshot%20(1).png)
-
 ### Step 2 — Duplicate and Configure the user-Cert Template
 
 1. Right-click the **User** template and select **Duplicate Template**.
@@ -109,13 +105,13 @@ This differs from the **Local Computer** certificate store used to inspect certi
 10. Open the **Cryptography** tab and set **Minimum key size** to `4096`.
 11. Click **Apply**, then **OK** to save the duplicated template.
 
-**📸 Screenshot 2 — user-Cert template security permissions for IT_Users-Group**
+**📸 Screenshot 1 — user-Cert template Security tab showing IT_Users-Group permissions**
 
-![user-Cert template security permissions for IT_Users-Group](screenshots/Screenshot%20(2).png)
+<!-- Add screenshot: ![user-Cert template Security tab showing IT_Users-Group permissions](Screenshots/Screenshot%20(1).png) -->
 
-**📸 Screenshot 3 — user-Cert template subject-name and 4096-bit cryptography settings**
+**📸 Screenshot 2 — user-Cert template Cryptography tab with minimum key size set to 4096 bits**
 
-![user-Cert template subject-name and 4096-bit cryptography settings](screenshots/Screenshot%20(3).png)
+<!-- Add screenshot: ![user-Cert template Cryptography tab with minimum key size set to 4096 bits](Screenshots/Screenshot%20(2).png) -->
 
 ### Step 3 — Publish user-Cert on the Certification Authority
 
@@ -126,9 +122,9 @@ This differs from the **Local Computer** certificate store used to inspect certi
 5. Click **OK**.
 6. Confirm that `user-Cert` now appears under **Certificate Templates**.
 
-**📸 Screenshot 4 — user-Cert published under Certificate Templates on DC-01**
+**📸 Screenshot 3 — user-Cert published under Certificate Templates on DC-01**
 
-![user-Cert published under Certificate Templates on DC-01](screenshots/Screenshot%20(4).png)
+<!-- Add screenshot: ![user-Cert published under Certificate Templates on DC-01](Screenshots/Screenshot%20(3).png) -->
 
 ### Step 4 — Create the User-Cert GPO under the IT OU
 
@@ -157,9 +153,9 @@ This differs from the **Local Computer** certificate store used to inspect certi
    - **Update certificates that use certificate templates**
 10. Click **Apply**, then **OK**.
 
-**📸 Screenshot 5 — User-Cert GPO with user certificate auto-enrollment enabled**
+**📸 Screenshot 4 — User-Cert GPO with user certificate auto-enrollment enabled**
 
-![User-Cert GPO with user certificate auto-enrollment enabled](screenshots/Screenshot%20(5).png)
+<!-- Add screenshot: ![User-Cert GPO with user certificate auto-enrollment enabled](Screenshots/Screenshot%20(4).png) -->
 
 ### Step 5 — Update Group Policy on DC-01 and CLIENT-01
 
@@ -199,9 +195,9 @@ This differs from the **Local Computer** certificate store used to inspect certi
    - **Issued by:** `example-DC-01-CA`
    - **Validity:** Confirm the certificate's displayed validity period.
 
-**📸 Screenshot 6 — user02 certificate in the Current User Personal certificate store**
+**📸 Screenshot 5 — user02 certificate in the Current User Personal certificate store**
 
-![user02 certificate in the Current User Personal certificate store](screenshots/Screenshot%20(6).png)
+<!-- Add screenshot: ![user02 certificate in the Current User Personal certificate store](Screenshots/Screenshot%20(5).png) -->
 
 ### Step 7 — Verify Certificate Issuance on DC-01
 
@@ -211,9 +207,9 @@ This differs from the **Local Computer** certificate store used to inspect certi
 4. Locate the certificate issued through the `user-Cert` template.
 5. Confirm that the user certificate appears in the issued-certificate list.
 
-**📸 Screenshot 7 — Issued Certificates list showing the user-Cert certificate on DC-01**
+**📸 Screenshot 6 — Issued Certificates list showing the user-Cert certificate on DC-01**
 
-![Issued Certificates list showing the user-Cert certificate on DC-01](screenshots/Screenshot%20(7).png)
+<!-- Add screenshot: ![Issued Certificates list showing the user-Cert certificate on DC-01](Screenshots/Screenshot%20(6).png) -->
 
 ## 🔎 Verification
 
@@ -267,4 +263,3 @@ This exercise demonstrates how certificate templates, security-group permissions
 
 The custom user certificate template, template permissions, user auto-enrollment policy, and certificate issuance were configured and verified successfully.
 
-**Lab 79 Completed — Mission Accomplished!**
