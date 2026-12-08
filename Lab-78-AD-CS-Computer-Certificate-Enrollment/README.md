@@ -97,6 +97,7 @@ For computer auto-enrollment, the policy is located at:
 
 ```text
 Computer Configuration
+Policies
   └── Windows Settings
       └── Security Settings
           └── Public Key Policies
@@ -222,6 +223,7 @@ This provides the initial CA state before configuring computer certificate enrol
 
    ```text
    Computer Configuration
+    → Policies
      → Windows Settings
        → Security Settings
          → Public Key Policies
