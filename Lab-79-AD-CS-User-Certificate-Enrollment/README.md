@@ -107,11 +107,11 @@ This differs from the **Local Computer** certificate store used to inspect certi
 
 **📸 Screenshot 1 — user-Cert template Security tab showing IT_Users-Group permissions**
 
-<!-- Add screenshot: ![user-Cert template Security tab showing IT_Users-Group permissions](Screenshots/Screenshot%20(1).png) -->
+![user-Cert template Security tab showing IT_Users-Group permissions](Screenshots/Screenshot%20(1).png)
 
 **📸 Screenshot 2 — user-Cert template Cryptography tab with minimum key size set to 4096 bits**
 
-<!-- Add screenshot: ![user-Cert template Cryptography tab with minimum key size set to 4096 bits](Screenshots/Screenshot%20(2).png) -->
+![user-Cert template Cryptography tab with minimum key size set to 4096 bits](Screenshots/Screenshot%20(2).png)
 
 ### Step 3 — Publish user-Cert on the Certification Authority
 
@@ -124,7 +124,7 @@ This differs from the **Local Computer** certificate store used to inspect certi
 
 **📸 Screenshot 3 — user-Cert published under Certificate Templates on DC-01**
 
-<!-- Add screenshot: ![user-Cert published under Certificate Templates on DC-01](Screenshots/Screenshot%20(3).png) -->
+![user-Cert published under Certificate Templates on DC-01](Screenshots/Screenshot%20(3).png)
 
 ### Step 4 — Create the User-Cert GPO under the IT OU
 
@@ -155,7 +155,7 @@ This differs from the **Local Computer** certificate store used to inspect certi
 
 **📸 Screenshot 4 — User-Cert GPO with user certificate auto-enrollment enabled**
 
-<!-- Add screenshot: ![User-Cert GPO with user certificate auto-enrollment enabled](Screenshots/Screenshot%20(4).png) -->
+![User-Cert GPO with user certificate auto-enrollment enabled](Screenshots/Screenshot%20(4).png)
 
 ### Step 5 — Update Group Policy on DC-01 and CLIENT-01
 
@@ -197,7 +197,7 @@ This differs from the **Local Computer** certificate store used to inspect certi
 
 **📸 Screenshot 5 — user02 certificate in the Current User Personal certificate store**
 
-<!-- Add screenshot: ![user02 certificate in the Current User Personal certificate store](Screenshots/Screenshot%20(5).png) -->
+![user02 certificate in the Current User Personal certificate store](Screenshots/Screenshot%20(5).png)
 
 ### Step 7 — Verify Certificate Issuance on DC-01
 
@@ -209,7 +209,7 @@ This differs from the **Local Computer** certificate store used to inspect certi
 
 **📸 Screenshot 6 — Issued Certificates list showing the user-Cert certificate on DC-01**
 
-<!-- Add screenshot: ![Issued Certificates list showing the user-Cert certificate on DC-01](Screenshots/Screenshot%20(6).png) -->
+![Issued Certificates list showing the user-Cert certificate on DC-01](Screenshots/Screenshot%20(6).png)
 
 ## 🔎 Verification
 
