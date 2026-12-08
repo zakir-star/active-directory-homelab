@@ -3,8 +3,8 @@
 Hands-on Active Directory and Windows Server labs using **Windows Server 2022** and **VMware Workstation**.  
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
-> **Status:** Labs 1–78 documented
-> **Last updated:** December 6, 2026
+> **Status:** Labs 1–79 documented
+> **Last updated:** December 8, 2026
 
 ---
 
@@ -182,8 +182,8 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | Lab | Title | Status | What it covers |
 |-----|-------|--------|----------------|
 | **78** | [AD CS — CA Installation and Computer Certificate Enrollment](Lab-78-AD-CS-Computer-Certificate-Enrollment/README.md) | ✅ Completed | Configure DC-01 as an Enterprise Root CA, configure AD CS enrollment web services, deploy computer auto-enrollment through Group Policy, and verify the issued certificate on CLIENT-01 and DC-01 |
-| **79** | AD CS — User Certificate Enrollment | 🔜 Next | Enroll a certificate for a domain user and verify the issued certificate |
-| **80** | AD CS — IIS HTTPS Certificate Enrollment and Configuration | 📋 Planned | Enroll an IIS server certificate from the lab CA, configure an HTTPS binding, and verify secure website access |
+| **79** | [AD CS — User Certificate Enrollment](Lab-79-AD-CS-User-Certificate-Enrollment/README.md) | ✅ Completed | Duplicate and publish a custom user certificate template, grant enrollment permissions to IT_Users-Group, enable user auto-enrollment through a GPO linked to the IT OU, and verify the certificate on CLIENT-01 and DC-01 |
+| **80** | AD CS — IIS HTTPS Certificate Enrollment and Configuration | 🔜 Next | Enroll an IIS server certificate from the lab CA, configure an HTTPS binding, and verify secure website access |
 | **81** | Kerberos Authentication and Troubleshooting | 📋 Planned | Understand ticket-based authentication and investigate common authentication issues |
 | **82** | Active Directory Federation Services (AD FS) | 📋 Planned | Learn federation concepts, prerequisites, and supported lab scenarios |
 | **83** | Active Directory Lightweight Directory Services (AD LDS) | 📋 Planned | Explore application directory instances outside the domain directory |
@@ -281,7 +281,7 @@ Short, focused guides for common Active Directory tasks that complement the main
 - Network Load Balancing feature installation, multicast cluster configuration, HTTP and HTTPS port rules, DNS cluster-name resolution, IIS host identification, and host failover verification
 - Windows Server NIC Teaming configuration using Switch Independent mode, Address Hash load balancing, multiple active adapters, team interface IP configuration, and adapter redundancy testing
 - Windows Server Storage Replica installation on two hosts, matching GPT data and log volume preparation, topology validation with Test-SRTopology, server-to-server replication partnership creation, replication monitoring with Performance Monitor, and primary-source switching with replicated-data verification
-- Active Directory Certificate Services installation and Enterprise Root CA configuration, CES and CEP setup, Group Policy computer certificate auto-enrollment, and certificate issuance verification on a domain-joined client
+- Active Directory Certificate Services installation and Enterprise Root CA configuration, CES and CEP setup, Group Policy computer certificate auto-enrollment, custom user certificate template creation and publication, security-group-based Read/Enroll/Autoenroll permissions, user certificate auto-enrollment through a GPO linked to the IT OU, and certificate issuance verification on a domain-joined client
 - Screenshot-supported technical documentation
 
 ---
