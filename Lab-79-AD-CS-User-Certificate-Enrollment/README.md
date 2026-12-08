@@ -263,4 +263,3 @@ This exercise demonstrates how certificate templates, security-group permissions
 
 The custom user certificate template, template permissions, user auto-enrollment policy, and certificate issuance were configured and verified successfully.
 
-**Lab 79 Completed — Mission Accomplished!**
