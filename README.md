@@ -3,8 +3,8 @@
 Hands-on Active Directory and Windows Server labs using **Windows Server 2022** and **VMware Workstation**.  
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
-> **Status:** Labs 1–79 documented
-> **Last updated:** December 8, 2026
+> **Status:** Labs 1–80 documented
+> **Last updated:** December 9, 2026
 
 ---
 
@@ -183,7 +183,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 |-----|-------|--------|----------------|
 | **78** | [AD CS — CA Installation and Computer Certificate Enrollment](Lab-78-AD-CS-Computer-Certificate-Enrollment/README.md) | ✅ Completed | Configure DC-01 as an Enterprise Root CA, configure AD CS enrollment web services, deploy computer auto-enrollment through Group Policy, and verify the issued certificate on CLIENT-01 and DC-01 |
 | **79** | [AD CS — User Certificate Enrollment](Lab-79-AD-CS-User-Certificate-Enrollment/README.md) | ✅ Completed | Duplicate and publish a custom user certificate template, grant enrollment permissions to IT_Users-Group, enable user auto-enrollment through a GPO linked to the IT OU, and verify the certificate on CLIENT-01 and DC-01 |
-| **80** | AD CS — IIS HTTPS Certificate Enrollment and Configuration | 🔜 Next | Enroll an IIS server certificate from the lab CA, configure an HTTPS binding, and verify secure website access |
+| **80** | [IIS HTTPS Configuration Using a Self-Signed Certificate and Group Policy](Lab-80-IIS-HTTPS-Self-Signed-Certificate-and-Group-Policy/README.md) | ✅ Completed | Create a self-signed certificate in IIS, configure the Default Web Site HTTPS binding on port 443, deploy the public certificate to domain computers through a domain-linked GPO, and verify trusted HTTPS access from CLIENT-01 |
 | **81** | Kerberos Authentication and Troubleshooting | 📋 Planned | Understand ticket-based authentication and investigate common authentication issues |
 | **82** | Active Directory Federation Services (AD FS) | 📋 Planned | Learn federation concepts, prerequisites, and supported lab scenarios |
 | **83** | Active Directory Lightweight Directory Services (AD LDS) | 📋 Planned | Explore application directory instances outside the domain directory |
