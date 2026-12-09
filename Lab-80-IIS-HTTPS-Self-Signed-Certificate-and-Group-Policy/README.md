@@ -105,7 +105,7 @@ In this lab, the command is run on both DC-01 and CLIENT-01 after the certificat
 
 **📸 Screenshot 1 — Self-signed certificate created in IIS Server Certificates**
 
-![Self-signed-Cert created in IIS Server Certificates](screenshots/Screenshot%20(1).png)
+![Self-signed-Cert created in IIS Server Certificates](screenshots/Screenshot%20(3).png)
 
 ### Step 2 — Configure the HTTPS Binding for Default Web Site
 
@@ -119,7 +119,7 @@ In this lab, the command is run on both DC-01 and CLIENT-01 after the certificat
 
 **📸 Screenshot 2 — Default Web Site HTTPS binding on port 443 using Self-signed-Cert**
 
-![Default Web Site HTTPS binding configured with Self-signed-Cert](screenshots/Screenshot%20(2).png)
+![Default Web Site HTTPS binding configured with Self-signed-Cert](screenshots/Screenshot%20(4).png)
 
 ### Step 3 — Confirm the Initial Certificate Warning on CLIENT-01
 
@@ -135,7 +135,7 @@ This initial result demonstrates that the client does not yet trust the self-sig
 
 **📸 Screenshot 3 — Initial certificate warning when CLIENT-01 accesses the HTTPS website**
 
-![Initial certificate warning on CLIENT-01](screenshots/Screenshot%20(3).png)
+![Initial certificate warning on CLIENT-01](screenshots/Screenshot%20(5).png)
 
 ### Step 4 — Export the Certificate from DC-01
 
@@ -165,7 +165,7 @@ The exported public certificate is saved on the Desktop as `self-certificate.cer
 
 **📸 Screenshot 4 — Certificate Export Wizard configured to export a DER-encoded CER without the private key**
 
-![Certificate exported without the private key in DER encoded X.509 format](screenshots/Screenshot%20(4).png)
+![Certificate exported without the private key in DER encoded X.509 format](screenshots/Screenshot%20(10).png)
 
 ### Step 5 — Create and Link the Domain GPO
 
@@ -201,7 +201,7 @@ The exported public certificate is saved on the Desktop as `self-certificate.cer
 
 **📸 Screenshot 5 — Self-signed-Cert imported into the GPO Trusted Root Certification Authorities policy store**
 
-![Self-signed-Cert imported into Trusted Root Certification Authorities in the GPO](screenshots/Screenshot%20(5).png)
+![Self-signed-Cert imported into Trusted Root Certification Authorities in the GPO](screenshots/Screenshot%20(24).png)
 
 ### Step 7 — Update Group Policy on DC-01 and CLIENT-01
 
@@ -234,7 +234,7 @@ The exported public certificate is saved on the Desktop as `self-certificate.cer
 
 **📸 Screenshot 6 — Default Web Site opening on CLIENT-01 over HTTPS without a certificate warning**
 
-![HTTPS website successfully opened on CLIENT-01 with the lock symbol](screenshots/Screenshot%20(6).png)
+![HTTPS website successfully opened on CLIENT-01 with the lock symbol](screenshots/Screenshot%20(27).png)
 
 ### Step 9 — Verify the Trusted Certificate on CLIENT-01
 
@@ -253,7 +253,7 @@ The exported public certificate is saved on the Desktop as `self-certificate.cer
 
 **📸 Screenshot 7 — Self-signed-Cert visible in CLIENT-01 Trusted Root Certification Authorities**
 
-![Self-signed-Cert verified in the CLIENT-01 Trusted Root Certification Authorities store](screenshots/Screenshot%20(7).png)
+![Self-signed-Cert verified in the CLIENT-01 Trusted Root Certification Authorities store](screenshots/Screenshot%20(28).png)
 
 ## 🔎 Verification
 
