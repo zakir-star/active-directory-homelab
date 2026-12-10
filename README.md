@@ -3,8 +3,8 @@
 Hands-on Active Directory and Windows Server labs using **Windows Server 2022** and **VMware Workstation**.  
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
-> **Status:** Labs 1–80 documented
-> **Last updated:** December 9, 2026
+> **Status:** Labs 1–81 documented
+> **Last updated:** December 10, 2026
 
 ---
 
@@ -184,7 +184,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | **78** | [AD CS — CA Installation and Computer Certificate Enrollment](Lab-78-AD-CS-Computer-Certificate-Enrollment/README.md) | ✅ Completed | Configure DC-01 as an Enterprise Root CA, configure AD CS enrollment web services, deploy computer auto-enrollment through Group Policy, and verify the issued certificate on CLIENT-01 and DC-01 |
 | **79** | [AD CS — User Certificate Enrollment](Lab-79-AD-CS-User-Certificate-Enrollment/README.md) | ✅ Completed | Duplicate and publish a custom user certificate template, grant enrollment permissions to IT_Users-Group, enable user auto-enrollment through a GPO linked to the IT OU, and verify the certificate on CLIENT-01 and DC-01 |
 | **80** | [IIS HTTPS Configuration Using a Self-Signed Certificate and Group Policy](Lab-80-IIS-HTTPS-Self-Signed-Certificate-and-Group-Policy/README.md) | ✅ Completed | Create a self-signed certificate in IIS, configure the Default Web Site HTTPS binding on port 443, deploy the public certificate to domain computers through a domain-linked GPO, and verify trusted HTTPS access from CLIENT-01 |
-| **81** | Kerberos Authentication and Troubleshooting | 📋 Planned | Understand ticket-based authentication and investigate common authentication issues |
+| **81** | [Kerberos Policy Configuration and Verification](Lab-81-Kerberos-Policy-Configuration/README.md) | ✅ Completed | Review the Default Domain Policy Kerberos settings, configure service and user ticket lifetimes to 8 hours, retain the other policy defaults, refresh Group Policy, and inspect ticket information with klist |
 | **82** | Active Directory Federation Services (AD FS) | 📋 Planned | Learn federation concepts, prerequisites, and supported lab scenarios |
 | **83** | Active Directory Lightweight Directory Services (AD LDS) | 📋 Planned | Explore application directory instances outside the domain directory |
 | **84** | Active Directory Rights Management Services (AD RMS) | 📋 Planned | Understand information-protection concepts and the role's prerequisites |
@@ -282,6 +282,7 @@ Short, focused guides for common Active Directory tasks that complement the main
 - Windows Server NIC Teaming configuration using Switch Independent mode, Address Hash load balancing, multiple active adapters, team interface IP configuration, and adapter redundancy testing
 - Windows Server Storage Replica installation on two hosts, matching GPT data and log volume preparation, topology validation with Test-SRTopology, server-to-server replication partnership creation, replication monitoring with Performance Monitor, and primary-source switching with replicated-data verification
 - Active Directory Certificate Services installation and Enterprise Root CA configuration, CES and CEP setup, Group Policy computer certificate auto-enrollment, custom user certificate template creation and publication, security-group-based Read/Enroll/Autoenroll permissions, user certificate auto-enrollment through a GPO linked to the IT OU, and certificate issuance verification on a domain-joined client
+- Kerberos authentication fundamentals, domain Kerberos policy configuration, service ticket and user ticket lifetime management, Group Policy refresh, and ticket-cache inspection using klist
 - Screenshot-supported technical documentation
 
 ---
