@@ -161,7 +161,7 @@ This command forces a refresh of both computer and user policy settings. A resta
 
 **📸 Screenshot 3 — Kerberos ticket lifetime settings configured to 8 hours**
 
-![Maximum service ticket and user ticket lifetimes configured to 8 hours](screenshots/Screenshot%20(3).png)
+![Maximum service ticket and user ticket lifetimes configured to 8 hours](screenshots/Screenshot%20(13).png)
 
 ### Step 6 — Inspect Existing Kerberos Tickets
 
@@ -202,7 +202,7 @@ This command forces a refresh of both computer and user policy settings. A resta
 
 **📸 Screenshot 4 — Kerberos ticket information displayed by klist after the policy update and restart**
 
-![Kerberos ticket information displayed by klist after the policy update](screenshots/Screenshot%20(4).png)
+![Kerberos ticket information displayed by klist after the policy update](screenshots/Screenshot%20(17).png)
 
 ## 🔎 Verification
 
