@@ -106,7 +106,7 @@ Enabling this page does not by itself configure a relying-party trust or prove t
 
 **📸 Screenshot 1 — ADFS Cert template General**
 
-![ADFS Cert template configuration](Screenshots/Screenshot%20(2).png)
+![ADFS Cert template configuration](screenshots/Screenshot%20(2).png)
 
 ### Step 2 — Publish ADFS Cert on the Certification Authority
 
@@ -119,7 +119,7 @@ Enabling this page does not by itself configure a relying-party trust or prove t
 
 **📸 Screenshot 2 — ADFS Cert published under Certificate Templates**
 
-![ADFS Cert published on the CA](Screenshots/Screenshot%20(6).png)
+![ADFS Cert published on the CA](screenshots/Screenshot%20(6).png)
 
 ### Step 3 — Request ADFS Cert on ADFS-01
 
@@ -167,7 +167,7 @@ Enabling this page does not by itself configure a relying-party trust or prove t
 
 **📸 Screenshot 3 — ADFS Cert Subject and Subject Alternative Name entries**
 
-![ADFS certificate Subject and SAN entries](Screenshots/Screenshot%20(11).png)
+![ADFS certificate Subject and SAN entries](screenshots/Screenshot%20(11).png)
 
 ### Step 5 — Verify the Enrolled Certificate
 
@@ -179,7 +179,7 @@ Enabling this page does not by itself configure a relying-party trust or prove t
 
 **📸 Screenshot 4 — ADFS Cert installed in the Local Computer Personal store with SAN details**
 
-![ADFS certificate installed and SAN details verified](Screenshots/Screenshot%20(15).png)
+![ADFS certificate installed and SAN details verified](screenshots/Screenshot%20(15).png)
 
 ### Step 6 — Install the Active Directory Federation Services Role
 
@@ -211,7 +211,7 @@ Enabling this page does not by itself configure a relying-party trust or prove t
 
 **📸 Screenshot 5 — AD FS Specify Service Properties showing the SSL certificate and federation service name**
 
-![AD FS service properties](Screenshots/Screenshot%20(21).png)
+![AD FS service properties](screenshots/Screenshot%20(21).png)
 
 ### Step 8 — Create the KDS Root Key and Configure the gMSA
 
@@ -246,7 +246,7 @@ Enabling this page does not by itself configure a relying-party trust or prove t
 
 **📸 Screenshot 6 — AD FS configuration completion**
 
-![AD FS configuration completed successfully](Screenshots/Screenshot%20(27).png)
+![AD FS configuration completed successfully](screenshots/Screenshot%20(27).png)
 
 ### Step 10 — Review AD FS Endpoints
 
@@ -276,7 +276,7 @@ Enabling this page does not by itself configure a relying-party trust or prove t
 
 **📸 Screenshot 7 — adfs.example.com CNAME record in the example.com DNS zone**
 
-![AD FS DNS alias record](Screenshots/Screenshot%20(32).png)
+![AD FS DNS alias record](screenshots/Screenshot%20(32).png)
 
 ### Step 12 — Enable the IdP-Initiated Sign-On Page
 
@@ -334,11 +334,11 @@ Enabling this page does not by itself configure a relying-party trust or prove t
 
 **📸 Screenshot 8 — EXAMPLE ADFS IdP-Initiated Sign-On page**
 
-![EXAMPLE ADFS sign-in page](Screenshots/Screenshot%20(36).png)
+![EXAMPLE ADFS sign-in page](screenshots/Screenshot%20(36).png)
 
 **📸 Screenshot 9 — Successful sign-in using user1@example.com**
 
-![Successful AD FS authentication for user1](Screenshots/Screenshot%20(37).png)
+![Successful AD FS authentication for user1](screenshots/Screenshot%20(37).png)
 
 ## 🔎 Verification
 
