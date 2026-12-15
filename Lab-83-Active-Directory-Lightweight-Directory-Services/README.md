@@ -93,7 +93,7 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 
 **📸 Screenshot 2 — Unique instance name and LDAP/SSL port configuration**
 
-![AD LDS instance name and ports](screenshots/Screenshot%20(2).png)
+![AD LDS instance name and ports](screenshots/Screenshot%20(5).png)
 
 ### Step 3 — Create the Application Directory Partition
 
@@ -109,9 +109,9 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 
 5. Click **Next**.
 
-**📸 Screenshot 3 — Application directory partition and file locations**
+**📸 Screenshot 3 — Application directory partition**
 
-![Application directory partition and file locations](screenshots/Screenshot%20(3).png)
+![Application directory partition and file locations](screenshots/Screenshot%20(6).png)
 
 ### Step 4 — Configure the Service Account and AD LDS Administrator
 
@@ -126,7 +126,7 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 
 **📸 Screenshot 4 — Primary AD LDS instance setup completed successfully**
 
-![Primary AD LDS instance setup completed](screenshots/Screenshot%20(4).png)
+![Primary AD LDS instance setup completed](screenshots/Screenshot%20(12).png)
 
 ### Step 5 — Connect to instance01 Using ADSI Edit
 
@@ -141,7 +141,7 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 
 **📸 Screenshot 5 — instance01 connected and expanded in ADSI Edit**
 
-![instance01 connected in ADSI Edit](screenshots/Screenshot%20(5).png)
+![instance01 connected in ADSI Edit](screenshots/Screenshot%20(15).png)
 
 ### Step 6 — Create the Raymond User Object
 
@@ -162,7 +162,7 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 
 **📸 Screenshot 6 — Raymond user object created in the AD LDS instance**
 
-![Raymond object created in ADSI Edit](screenshots/Screenshot%20(6).png)
+![Raymond object created in ADSI Edit](screenshots/Screenshot%20(21).png)
 
 ### Step 7 — Configure Raymond's Attributes
 
@@ -184,7 +184,7 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 
 **📸 Screenshot 7 — Raymond object properties with the configured attributes**
 
-![Raymond attributes in ADSI Edit](screenshots/Screenshot%20(7).png)
+![Raymond attributes in ADSI Edit](screenshots/Screenshot%20(24).png)
 
 ### Step 8 — View Raymond in ADUC on DC-01
 
@@ -198,7 +198,7 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 
 **📸 Screenshot 8 — Raymond and the configured attributes visible in ADUC on DC-01**
 
-![Raymond in ADUC on DC-01](screenshots/Screenshot%20(8).png)
+![Raymond in ADUC on DC-01](screenshots/Screenshot%20(28).png)
 
 ### Step 9 — Install AD LDS on ADLDS-repl-1
 
@@ -214,7 +214,7 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 1. Under **Setup Options**, select **A replica of an existing instance** and click **Next**.
 2. Under **Instance Name**, enter:
 
-   `inst1`
+   `inst01`
 
 3. Click **Next**.
 4. Under **Ports**, configure:
@@ -234,7 +234,7 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 
 **📸 Screenshot 9 — Replica instance joined to the configuration set on ADLDS-01**
 
-![Replica configuration set connection](screenshots/Screenshot%20(9).png)
+![Replica configuration set connection](screenshots/Screenshot%20(38).png)
 
 ### Step 11 — Select the Application Directory Partition and Complete Replica Setup
 
@@ -253,9 +253,9 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 7. Review the **Ready to Install** page and click **Next**.
 8. Wait for the wizard to complete successfully, then click **Finish**.
 
-**📸 Screenshot 10 — Application directory partition selected and replica setup completed**
+**📸 Screenshot 10 — Application directory partition selected**
 
-![AD LDS replica setup completed](screenshots/Screenshot%20(10).png)
+![AD LDS replica setup completed](screenshots/Screenshot%20(40).png)
 
 ### Step 12 — Verify Raymond on the Replica Instance
 
@@ -272,7 +272,7 @@ In this lab, `ADLDS-repl-1` is configured as a replica of the existing instance 
 
 **📸 Screenshot 11 — Raymond object visible under CN=Users in the replica ADSI Edit connection**
 
-![Raymond object on the AD LDS replica](screenshots/Screenshot%20(11).png)
+![Raymond object on the AD LDS replica](screenshots/Screenshot%20(47).png)
 
 ## 🔎 Verification
 
