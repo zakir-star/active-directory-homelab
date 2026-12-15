@@ -3,8 +3,8 @@
 Hands-on Active Directory and Windows Server labs using **Windows Server 2022** and **VMware Workstation**.  
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
-> **Status:** Labs 1–82 documented
-> **Last updated:** December 12, 2026
+> **Status:** Labs 1–83 documented
+> **Last updated:** December 15, 2026
 
 ---
 
@@ -186,7 +186,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | **80** | [IIS HTTPS Configuration Using a Self-Signed Certificate and Group Policy](Lab-80-IIS-HTTPS-Self-Signed-Certificate-and-Group-Policy/README.md) | ✅ Completed | Create a self-signed certificate in IIS, configure the Default Web Site HTTPS binding on port 443, deploy the public certificate to domain computers through a domain-linked GPO, and verify trusted HTTPS access from CLIENT-01 |
 | **81** | [Kerberos Policy Configuration and Verification](Lab-81-Kerberos-Policy-Configuration/README.md) | ✅ Completed | Review the Default Domain Policy Kerberos settings, configure service and user ticket lifetimes to 8 hours, retain the other policy defaults, refresh Group Policy, and inspect ticket information with klist |
 | **82** | [Active Directory Federation Services (AD FS)](Lab-82-Active-Directory-Federation-Services/README.md) | ✅ Completed | Publish a custom AD FS certificate template, enroll a SAN-enabled certificate, configure the first federation server with a gMSA and Windows Internal Database, create the federation DNS alias, enable IdP-Initiated Sign-On, and verify domain-user authentication |
-| **83** | Active Directory Lightweight Directory Services (AD LDS) | 📋 Planned | Explore application directory instances outside the domain directory |
+| **83** | [Active Directory Lightweight Directory Services (AD LDS)](Lab-83-Active-Directory-Lightweight-Directory-Services/README.md) | ✅ Completed | Install a primary AD LDS instance, create an application directory partition and user object, configure directory attributes, deploy a replica instance on a second member server, and verify the object through ADSI Edit |
 | **84** | Active Directory Rights Management Services (AD RMS) | 📋 Planned | Understand information-protection concepts and the role's prerequisites |
 | **85** | Active Directory Auditing | 📋 Planned | Configure selected audit policies and review security-related Active Directory events |
 
