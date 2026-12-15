@@ -316,7 +316,7 @@ For example, an enterprise application can use an AD LDS instance to store appli
 
 ## 📌 Outcome
 
-Installed AD LDS on `ADLDS-01` and created the unique instance `instance01) using LDAP port `50554`, SSL port `50555`, and application directory partition `CN=instance01,DC=example,DC=com`. Connected ADSI Edit to the instance, created the `Raymond` user object with sAMAccountName `727`, and configured its `mail`, `telephoneNumber`, and `displayName` attributes. Observed Raymond with the configured attributes in ADUC on DC-01. Installed AD LDS on `ADLDS-repl-1`, configured the replica instance `inst1` to join the configuration set on `ADLDS-01`, selected the application directory partition, and verified that Raymond was present under `CN=Users` in ADSI Edit on the replica.
+Installed AD LDS on `ADLDS-01` and created the unique instance `instance01` using LDAP port `50554`, SSL port `50555`, and application directory partition `CN=instance01,DC=example,DC=com`. Connected ADSI Edit to the instance, created the `Raymond` user object with sAMAccountName `727`, and configured its `mail`, `telephoneNumber`, and `displayName` attributes. Observed Raymond with the configured attributes in ADUC on DC-01. Installed AD LDS on `ADLDS-repl-1`, configured the replica instance `inst1` to join the configuration set on `ADLDS-01`, selected the application directory partition, and verified that Raymond was present under `CN=Users` in ADSI Edit on the replica.
 
 ## 🙏 Acknowledgment
 
