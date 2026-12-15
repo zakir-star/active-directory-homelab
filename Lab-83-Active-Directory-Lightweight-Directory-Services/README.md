@@ -13,12 +13,11 @@ Install and configure Active Directory Lightweight Directory Services (AD LDS) o
 - 🖥️ **Primary AD LDS Server:** `ADLDS-01` (domain member server)
 - 🖥️ **Replica AD LDS Server:** `ADLDS-repl-1` (domain member server)
 - 🧩 **Primary AD LDS Instance:** `instance01`
-- 🧩 **Replica AD LDS Instance:** `inst1`
+- 🧩 **Replica AD LDS Instance:** `inst01`
 - 🔌 **LDAP Port:** `50554`
 - 🔐 **SSL Port:** `50555`
 - 🗂️ **Application Directory Partition:** `CN=instance01,DC=example,DC=com`
 - 👤 **Directory User Object:** `Raymond`
-- 🆔 **sAMAccountName:** `727`
 - 🛠️ **Tools:** Server Manager, AD LDS Setup Wizard, ADSI Edit, and Active Directory Users and Computers (ADUC)
 
 ## 📚 Theory — Active Directory Lightweight Directory Services (AD LDS)
@@ -39,7 +38,7 @@ An AD LDS instance has its own directory data and configuration. Installing AD L
 
 An AD LDS instance is an independent directory-service instance with its own instance name, configuration, data, and connection ports. Multiple instances can run on the same server or on different servers, provided their port configurations do not conflict.
 
-The LDAP port is used for LDAP directory connections. The SSL port is used for LDAP connections protected by SSL/TLS. This lab configures the primary instance as `instance01` and the replica instance as `inst1`, using LDAP port `50554` and SSL port `50555` on each server.
+The LDAP port is used for LDAP directory connections. The SSL port is used for LDAP connections protected by SSL/TLS. This lab configures the primary instance as `instance01` and the replica instance as `inst01`, using LDAP port `50554` and SSL port `50555` on each server.
 
 ### 4. Application Directory Partitions
 
