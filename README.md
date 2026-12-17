@@ -3,8 +3,8 @@
 Hands-on Active Directory and Windows Server labs using **Windows Server 2022** and **VMware Workstation**.  
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
-> **Status:** Labs 1–83 documented
-> **Last updated:** December 15, 2026
+> **Status:** Labs 1–84 documented
+> **Last updated:** December 17, 2026
 
 ---
 
@@ -187,7 +187,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | **81** | [Kerberos Policy Configuration and Verification](Lab-81-Kerberos-Policy-Configuration/README.md) | ✅ Completed | Review the Default Domain Policy Kerberos settings, configure service and user ticket lifetimes to 8 hours, retain the other policy defaults, refresh Group Policy, and inspect ticket information with klist |
 | **82** | [Active Directory Federation Services (AD FS)](Lab-82-Active-Directory-Federation-Services/README.md) | ✅ Completed | Publish a custom AD FS certificate template, enroll a SAN-enabled certificate, configure the first federation server with a gMSA and Windows Internal Database, create the federation DNS alias, enable IdP-Initiated Sign-On, and verify domain-user authentication |
 | **83** | [Active Directory Lightweight Directory Services (AD LDS)](Lab-83-Active-Directory-Lightweight-Directory-Services/README.md) | ✅ Completed | Install a primary AD LDS instance, create an application directory partition and user object, configure directory attributes, deploy a replica instance on a second member server, and verify the object through ADSI Edit |
-| **84** | Active Directory Rights Management Services (AD RMS) | 📋 Planned | Understand information-protection concepts and the role's prerequisites |
+| **84** | [Active Directory Rights Management Services (AD RMS)](Lab-84-Active-Directory-Rights-Management-Services/README.md) | ✅ Completed | Deploy an AD RMS root cluster on DC-01 using Windows Internal Database, an IIS domain certificate, HTTPS, centrally managed key storage, and SCP registration; document the planned Office document-rights demonstration separately because client-side testing remains pending |
 | **85** | Active Directory Auditing | 📋 Planned | Configure selected audit policies and review security-related Active Directory events |
 
 ### Phase 16 — Server Operations and Maintenance
@@ -284,6 +284,7 @@ Short, focused guides for common Active Directory tasks that complement the main
 - Active Directory Certificate Services installation and Enterprise Root CA configuration, CES and CEP setup, Group Policy computer certificate auto-enrollment, custom user certificate template creation and publication, security-group-based Read/Enroll/Autoenroll permissions, user certificate auto-enrollment through a GPO linked to the IT OU, and certificate issuance verification on a domain-joined client
 - Kerberos authentication fundamentals, domain Kerberos policy configuration, service ticket and user ticket lifetime management, Group Policy refresh, and ticket-cache inspection using klist
 - Active Directory Federation Services deployment, custom Web Server certificate template publication, SAN-enabled federation SSL certificate enrollment, KDS root key creation, Group Managed Service Account configuration, Windows Internal Database selection, federation DNS alias configuration, AD FS endpoint inspection, IdP-Initiated Sign-On enablement, and domain-user sign-in verification
+- Active Directory Rights Management Services deployment, Enterprise Root CA and IIS domain certificate preparation, AD RMS root cluster configuration with Windows Internal Database and centrally managed key storage, HTTPS cluster address and SCP registration, and distinction between file-share permissions and document usage rights; Office client-side rights testing remains pending
 - Screenshot-supported technical documentation
 
 ---
