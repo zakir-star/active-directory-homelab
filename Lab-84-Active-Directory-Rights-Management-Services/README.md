@@ -169,7 +169,7 @@ This is the planned behavior for the lab. The client-side steps and results have
 
 **📸 Screenshot 3 — Active Directory Certificate Services role installation and CA configuration**
 
-![AD CS installation and CA configuration](screenshots/Screenshot%20(3).png)
+![AD CS installation and CA configuration](screenshots/Screenshot%20(5).png)
 
 ### Step 4 — Create the RMS Domain Certificate Through IIS
 
@@ -193,9 +193,9 @@ This is the planned behavior for the lab. The client-side steps and results have
 
 6. Continue through the wizard and complete the domain certificate request.
 
-**📸 Screenshot 4 — RMS domain certificate created through IIS Manager**
+**📸 Screenshot 4 — RMS domain certificate create through IIS Manager**
 
-![RMS domain certificate in IIS](screenshots/Screenshot%20(4).png)
+![RMS domain certificate in IIS](screenshots/Screenshot%20(6).png)
 
 ### Step 5 — Install the AD RMS Server Role
 
@@ -206,7 +206,7 @@ This is the planned behavior for the lab. The client-side steps and results have
 
 **📸 Screenshot 5 — AD RMS role installation completed on DC-01**
 
-![AD RMS role installation](screenshots/Screenshot%20(5).png)
+![AD RMS role installation](screenshots/Screenshot%20(8).png)
 
 ### Step 6 — Create a New AD RMS Root Cluster
 
@@ -291,7 +291,7 @@ This is the planned behavior for the lab. The client-side steps and results have
 
 **📸 Screenshot 6 — AD RMS root cluster configuration completed successfully**
 
-![AD RMS root cluster configuration completed](screenshots/Screenshot%20(6).png)
+![AD RMS root cluster configuration completed](screenshots/Screenshot%20(23).png)
 
 ### Step 13 — Open the AD RMS Management Console
 
@@ -304,7 +304,7 @@ This is the planned behavior for the lab. The client-side steps and results have
 
 **📸 Screenshot 7 — AD RMS management console connected successfully after restarting DC-01**
 
-![AD RMS management console connected](screenshots/Screenshot%20(7).png)
+![AD RMS management console connected](screenshots/Screenshot%20(29).png)
 
 ## 🧪 Planned Client-Side Demonstration — Not Performed
 
