@@ -147,7 +147,7 @@ When investigating an event, review its General and Details information. Useful 
 
 **📸 Screenshot 2 — Account Logon audit subcategories configured for Success and Failure**
 
-![Account Logon audit policy](screenshots/Screenshot%20(2).png)
+![Account Logon audit policy](screenshots/Screenshot%20(8).png)
 
 ### Step 2 — Demonstrate Kerberos Account Logon Auditing
 
@@ -162,11 +162,12 @@ When investigating an event, review its General and Details information. Useful 
 
 **📸 Screenshot 3 — Event ID 4771 showing failed Kerberos pre-authentication**
 
-![Kerberos pre-authentication failure](screenshots/Screenshot%20(3).png)
+![Kerberos pre-authentication failure](screenshots/Screenshot%20(10).png)
 
 **📸 Screenshot 4 — Event IDs 4768 and 4769 after successful user1 logon**
 
-![Kerberos ticket request events](screenshots/Screenshot%20(4).png)
+![Kerberos ticket request events](screenshots/Screenshot%20(11).png)
+![Kerberos ticket request events](screenshots/Screenshot%20(12).png)
 
 ### Step 3 — Configure Account Lockout and User Account Management Auditing
 
@@ -195,11 +196,11 @@ When investigating an event, review its General and Details information. Useful 
 
 **📸 Screenshot 5 — Account Lockout Threshold configured to three invalid logon attempts**
 
-![Account lockout threshold](screenshots/Screenshot%20(5).png)
+![Account lockout threshold](screenshots/Screenshot%20(14).png)
 
 **📸 Screenshot 6 — Audit User Account Management configured for Success and Failure**
 
-![User Account Management audit policy](screenshots/Screenshot%20(6).png)
+![User Account Management audit policy](screenshots/Screenshot%20(15).png)
 
 ### Step 4 — Demonstrate Account Lockout and Unlocking
 
@@ -220,11 +221,11 @@ When investigating an event, review its General and Details information. Useful 
 
 **📸 Screenshot 7 — Event ID 4740 showing the user2 account lockout**
 
-![User2 account lockout event](screenshots/Screenshot%20(7).png)
+![User2 account lockout event](screenshots/Screenshot%20(18).png)
 
 **📸 Screenshot 8 — Event ID 4767 showing the user2 account was unlocked**
 
-![User2 account unlocked event](screenshots/Screenshot%20(8).png)
+![User2 account unlocked event](screenshots/Screenshot%20(20).png)
 
 ### Step 5 — Demonstrate User Account Management Events
 
@@ -245,11 +246,13 @@ When investigating an event, review its General and Details information. Useful 
 
 **📸 Screenshot 9 — Event ID 4720 showing new-user account creation**
 
-![User account created event](screenshots/Screenshot%20(9).png)
+![User account created event](screenshots/Screenshot%20(22).png)
 
 **📸 Screenshot 10 — Event IDs 4725, 4722, and 4726 for new-user account changes**
 
-![User account management events](screenshots/Screenshot%20(10).png)
+![User account management events](screenshots/Screenshot%20(23).png)
+![User account management events](screenshots/Screenshot%20(24).png)
+![User account management events](screenshots/Screenshot%20(25).png)
 
 ### Step 6 — Configure File Share Auditing
 
@@ -270,7 +273,7 @@ When investigating an event, review its General and Details information. Useful 
 
 **📸 Screenshot 11 — Audit File Share and Audit Detailed File Share configured for Success and Failure**
 
-![File Share audit policy](screenshots/Screenshot%20(11).png)
+![File Share audit policy](screenshots/Screenshot%20(27).png)
 
 ### Step 7 — Create and Access the AUDIT_SHARE Folder
 
@@ -297,15 +300,16 @@ When investigating an event, review its General and Details information. Useful 
 
 **📸 Screenshot 12 — AUDIT_SHARE folder and its share permissions on DC-01**
 
-![AUDIT_SHARE folder and sharing](screenshots/Screenshot%20(12).png)
+![AUDIT_SHARE folder and sharing](screenshots/Screenshot%20(29).png)
 
 **📸 Screenshot 13 — Audit-Test.txt created from CLIENT-01 in AUDIT_SHARE**
 
-![Audit test file in network share](screenshots/Screenshot%20(13).png)
+![Audit test file in network share](screenshots/Screenshot%20(31).png)
 
 **📸 Screenshot 14 — Event IDs 5140 and 5145 for AUDIT_SHARE**
 
-![File share audit events](screenshots/Screenshot%20(14).png)
+![File share audit events](screenshots/Screenshot%20(32).png)
+![File share audit events](screenshots/Screenshot%20(33).png)
 
 ### Step 8 — Configure Security Group Management Auditing
 
@@ -326,7 +330,7 @@ When investigating an event, review its General and Details information. Useful 
 
 **📸 Screenshot 15 — Audit Security Group Management configured for Success and Failure**
 
-![Security Group Management audit policy](screenshots/Screenshot%20(15).png)
+![Security Group Management audit policy](screenshots/Screenshot%20(34).png)
 
 ### Step 9 — Demonstrate Security Group Membership Auditing
 
@@ -344,11 +348,11 @@ When investigating an event, review its General and Details information. Useful 
 
 **📸 Screenshot 16 — Event ID 4729 showing IT_user1 removed from IT_Users-Group**
 
-![Security group member removal event](screenshots/Screenshot%20(16).png)
+![Security group member removal event](screenshots/Screenshot%20(37).png)
 
 **📸 Screenshot 17 — Event ID 4728 showing IT_user1 added back to IT_Users-Group**
 
-![Security group member addition event](screenshots/Screenshot%20(17).png)
+![Security group member addition event](screenshots/Screenshot%20(38).png)
 
 ## 🔎 Verification
 
