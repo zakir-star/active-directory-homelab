@@ -188,7 +188,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | **82** | [Active Directory Federation Services (AD FS)](Lab-82-Active-Directory-Federation-Services/README.md) | ✅ Completed | Publish a custom AD FS certificate template, enroll a SAN-enabled certificate, configure the first federation server with a gMSA and Windows Internal Database, create the federation DNS alias, enable IdP-Initiated Sign-On, and verify domain-user authentication |
 | **83** | [Active Directory Lightweight Directory Services (AD LDS)](Lab-83-Active-Directory-Lightweight-Directory-Services/README.md) | ✅ Completed | Install a primary AD LDS instance, create an application directory partition and user object, configure directory attributes, deploy a replica instance on a second member server, and verify the object through ADSI Edit |
 | **84** | [Active Directory Rights Management Services (AD RMS)](Lab-84-Active-Directory-Rights-Management-Services/README.md) | ✅ Completed | Deploy an AD RMS root cluster on DC-01 using Windows Internal Database, an IIS domain certificate, HTTPS, centrally managed key storage, and SCP registration; document the planned Office document-rights demonstration separately because client-side testing remains pending |
-| **85** | Active Directory Auditing | 📋 Planned | Configure selected audit policies and review security-related Active Directory events |
+| **85** | [Active Directory Auditing](Lab-85-Active-Directory-Auditing/README.md) | ✅ Completed | Configure selected Advanced Audit Policies and verify security events for account logon, account lockout, user-account management, file-share access, and security-group membership changes |
 
 ### Phase 16 — Server Operations and Maintenance
 
@@ -285,6 +285,7 @@ Short, focused guides for common Active Directory tasks that complement the main
 - Kerberos authentication fundamentals, domain Kerberos policy configuration, service ticket and user ticket lifetime management, Group Policy refresh, and ticket-cache inspection using klist
 - Active Directory Federation Services deployment, custom Web Server certificate template publication, SAN-enabled federation SSL certificate enrollment, KDS root key creation, Group Managed Service Account configuration, Windows Internal Database selection, federation DNS alias configuration, AD FS endpoint inspection, IdP-Initiated Sign-On enablement, and domain-user sign-in verification
 - Active Directory Rights Management Services deployment, Enterprise Root CA and IIS domain certificate preparation, AD RMS root cluster configuration with Windows Internal Database and centrally managed key storage, HTTPS cluster address and SCP registration, and distinction between file-share permissions and document usage rights; Office client-side rights testing remains pending
+- Active Directory auditing through Advanced Audit Policy Configuration, including account-logon and account-lockout auditing, user-account management, file-share access auditing, security-group membership changes, and Security event review in Event Viewer
 - Screenshot-supported technical documentation
 
 ---
