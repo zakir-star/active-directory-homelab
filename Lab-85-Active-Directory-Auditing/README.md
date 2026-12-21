@@ -103,11 +103,9 @@ When investigating an event, review its General and Details information. Useful 
 
    `Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration → System Audit Policies → Account Logon`
 
-4. Open **Audit Credential Validation**.
-5. Select **Configure the following audit events**.
-6. Enable **Success** and **Failure**.
-7. Click **Apply**, then **OK**.
-8. Close the policy editor.
+4. Under **Account Logon**, review and configure the relevant subcategories used in this demonstration, including **Audit Credential Validation**, **Audit Kerberos Authentication Service**, **Audit Kerberos Service Ticket Operations**, and **Audit Other Account Logon Events**.
+5. For **Audit Credential Validation**, select **Configure the following audit events** and enable **Success** and **Failure**.
+6. Apply the selected settings and close the policy editor.
 
 **📸 Screenshot 1 — Audit Credential Validation policy configured on DC-01**
 
@@ -116,18 +114,14 @@ When investigating an event, review its General and Details information. Useful 
 ### Step 2 — Configure and Demonstrate Account Lockout Auditing
 
 1. In Group Policy Management on `DC-01`, edit the **Default Domain Policy**.
-2. Navigate to:
-
-   `Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration → System Audit Policies → Account Management`
-
-3. Open **Audit User Account Management** and configure the required auditing for the account-management demonstration.
-4. Configure the domain account lockout policy with an account lockout threshold of **3 invalid attempts**.
-5. Apply the policy.
-6. Use the existing domain account `user2` for the demonstration; do not create another account.
-7. From `CLIENT-01`, make three unsuccessful sign-in attempts for `user2` to trigger the lockout.
-8. On `DC-01`, open **Event Viewer → Windows Logs → Security**.
-9. Select **Filter Current Log**, enter Event ID `4740`, and apply the filter.
-10. Review the event and confirm the target account is `user2` and the caller computer is `CLIENT-01`.
+2. Navigate to **Advanced Audit Policy Configuration → System Audit Policies → Logon/Logoff**.
+3. Open **Audit Account Lockout** and enable **Success**.
+4. Apply the policy and refresh Group Policy.
+5. Use the existing domain account `user2`; do not create another account.
+6. From `CLIENT-01`, make the unsuccessful sign-in attempts used in the demonstration until `user2` is locked out.
+7. On `DC-01`, open **Event Viewer → Windows Logs → Security**.
+8. Select **Filter Current Log**, enter Event ID `4740`, and apply the filter.
+9. Review the event and confirm the target account is `user2` and the caller computer is `CLIENT-01`.
 
 **📸 Screenshot 2 — Event ID 4740 showing the user2 account lockout**
 
@@ -135,14 +129,18 @@ When investigating an event, review its General and Details information. Useful 
 
 ### Step 3 — Demonstrate User Account Management Auditing
 
-1. On `DC-01`, open **Active Directory Users and Computers**.
-2. Navigate to the **IT** OU and locate the existing account `new-user`.
-3. Right-click `new-user` and select **Disable Account**.
-4. Confirm the account is disabled.
-5. Open **Event Viewer → Windows Logs → Security**.
-6. Use **Filter Current Log** to review Event ID `4725`.
-7. Confirm that the event identifies `new-user` as the disabled account.
-8. Review the Security log for Event ID `4726`, which records a user-account deletion, as observed during this lab.
+1. On `DC-01`, open **Group Policy Management** and edit the **Default Domain Policy**.
+2. Navigate to **Advanced Audit Policy Configuration → System Audit Policies → Account Management**.
+3. Open **Audit User Account Management** and enable the required Success auditing.
+4. Apply the policy and refresh Group Policy.
+5. Open **Active Directory Users and Computers**.
+6. Navigate to the **IT** OU and locate the existing account `new-user`.
+7. Right-click `new-user` and select **Disable Account**.
+8. Confirm the account is disabled.
+9. Open **Event Viewer → Windows Logs → Security**.
+10. Use **Filter Current Log** to review Event ID `4725`.
+11. Confirm that the event identifies `new-user` as the disabled account.
+12. Review the Security log for Event ID `4726`, which records a user-account deletion, as observed during this lab.
 
 **📸 Screenshot 3 — Event ID 4725 for the disabled new-user account**
 
