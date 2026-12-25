@@ -3,8 +3,8 @@
 Hands-on Active Directory and Windows Server labs using **Windows Server 2022** and **VMware Workstation**.  
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
-> **Status:** Labs 1–84 documented
-> **Last updated:** December 17, 2026
+> **Status:** Labs 1–86 documented
+> **Last updated:** December 25, 2026
 
 ---
 
@@ -194,7 +194,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 
 | Lab | Title | Status | What it covers |
 |-----|-------|--------|----------------|
-| **86** | Windows Server Update Services (WSUS) | 📋 Planned | Explore update synchronization, approvals, and client update management |
+| **86** | [Windows Server Update Services (WSUS)](Lab-86-Windows-Server-Update-Services/README.md) | ✅ Completed | Install WSUS on DC-01, synchronize selected Windows 10 updates, configure a domain-linked WSUS GPO, approve updates for a computer group, and verify CLIENT-01 and CLIENT-02 without direct internet connectivity |
 | **87** | Server Core and Remote Administration | 📋 Planned | Compare Server Core with Desktop Experience and manage a server remotely |
 | **88** | PowerShell for Windows Server Administration | 📋 Planned | Use PowerShell to inspect services, roles, users, and system configuration |
 | **89** | Event Viewer and Performance Monitoring | 📋 Planned | Use event logs, Performance Monitor, and Resource Monitor to investigate issues |
@@ -286,7 +286,7 @@ Short, focused guides for common Active Directory tasks that complement the main
 - Active Directory Federation Services deployment, custom Web Server certificate template publication, SAN-enabled federation SSL certificate enrollment, KDS root key creation, Group Managed Service Account configuration, Windows Internal Database selection, federation DNS alias configuration, AD FS endpoint inspection, IdP-Initiated Sign-On enablement, and domain-user sign-in verification
 - Active Directory Rights Management Services deployment, Enterprise Root CA and IIS domain certificate preparation, AD RMS root cluster configuration with Windows Internal Database and centrally managed key storage, HTTPS cluster address and SCP registration, and distinction between file-share permissions and document usage rights; Office client-side rights testing remains pending
 - Active Directory auditing through Advanced Audit Policy Configuration, including account-logon and account-lockout auditing, user-account management, file-share access auditing, security-group membership changes, and Security event review in Event Viewer
-- Screenshot-supported technical documentation
+- Windows Server Update Services (WSUS) installation, post-installation configuration, Microsoft Update synchronization, product and classification selection, update approval, WSUS computer groups, domain-linked Windows Update Group Policy, and client detection/reporting verification
 
 ---
 
