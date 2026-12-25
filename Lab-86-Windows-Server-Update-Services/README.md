@@ -124,13 +124,10 @@ The WSUS console displays client reporting and update status. A reported percent
 
 10. Click **Close**.
 
-**📸 Screenshot 1 — WSUS role services and content directory configuration**
 
-![WSUS role services and content directory](screenshots/Screenshot%20(1).png)
+**📸 Screenshot 1 — WSUS post-installation configuration completed successfully**
 
-**📸 Screenshot 2 — WSUS post-installation configuration completed successfully**
-
-![WSUS post-installation configuration completed](screenshots/Screenshot%20(2).png)
+![WSUS post-installation configuration completed](screenshots/Screenshot%20(1).png)
 
 ### Step 2 — Configure the WSUS Server Using the Configuration Wizard
 
@@ -166,9 +163,6 @@ The WSUS console displays client reporting and update status. A reported percent
 
 13. Click **Next**, then click **Finish** on the **What's Next** page.
 
-**📸 Screenshot 3 — Selected Windows products and update classifications in the WSUS wizard**
-
-![WSUS product and classification selection](screenshots/Screenshot%20(3).png)
 
 ### Step 3 — Monitor the Initial Synchronization and Review Available Updates
 
@@ -190,9 +184,9 @@ The WSUS console displays client reporting and update status. A reported percent
 9. Set the **Status** filter to **Any**.
 10. Click **Refresh** and review the available updates.
 
-**📸 Screenshot 4 — Initial synchronization completed and available updates displayed in WSUS**
+**📸 Screenshot 2 — Initial synchronization completed and available updates displayed in WSUS**
 
-![WSUS synchronization and available updates](screenshots/Screenshot%20(4).png)
+![WSUS synchronization and available updates](screenshots/Screenshot%20(2).png)
 
 ### Step 4 — Create and Configure the WSUS_GPO
 
@@ -243,13 +237,13 @@ The WSUS console displays client reporting and update status. A reported percent
     gpupdate /force
     ```
 
-**📸 Screenshot 5 — WSUS_GPO linked directly to the example.com domain root**
+**📸 Screenshot 3 — WSUS_GPO linked directly to the example.com domain root**
 
-![WSUS_GPO domain link](screenshots/Screenshot%20(5).png)
+![WSUS_GPO domain link](screenshots/Screenshot%20(3).png)
 
-**📸 Screenshot 6 — Windows Update policies configured in WSUS_GPO**
+**📸 Screenshot 4 — Windows Update policies configured in WSUS_GPO**
 
-![WSUS Group Policy settings](screenshots/Screenshot%20(6).png)
+![WSUS Group Policy settings](screenshots/Screenshot%20(4).png)
 
 ### Step 5 — Detect CLIENT-01 in WSUS and Create a Computer Group
 
@@ -278,9 +272,6 @@ The WSUS console displays client reporting and update status. A reported percent
 10. Right-click `client-01.example.com` and select **Change Membership**.
 11. Check the `windows-10` group and confirm the change.
 
-**📸 Screenshot 7 — CLIENT-01 detected by WSUS and assigned to the windows-10 group**
-
-![CLIENT-01 in WSUS computer group](screenshots/Screenshot%20(7).png)
 
 ### Step 6 — Approve Updates for CLIENT-01 and Verify the Update Check
 
@@ -303,13 +294,13 @@ The WSUS console displays client reporting and update status. A reported percent
 
     **You're up to date**
 
-**📸 Screenshot 8 — Selected updates approved for the windows-10 computer group**
+**📸 Screenshot 5 — Selected updates approved for the windows-10 computer group**
 
-![WSUS update approval result](screenshots/Screenshot%20(8).png)
+![WSUS update approval result](screenshots/Screenshot%20(5).png)
 
-**📸 Screenshot 9 — CLIENT-01 Windows Update check completed**
+**📸 Screenshot 6 — CLIENT-01 Windows Update check completed**
 
-![CLIENT-01 reports You're up to date](screenshots/Screenshot%20(9).png)
+![CLIENT-01 reports You're up to date](screenshots/Screenshot%20(6).png)
 
 ### Step 7 — Detect CLIENT-02, Assign Its Group, and Verify Its Update Check
 
@@ -340,13 +331,10 @@ The WSUS console displays client reporting and update status. A reported percent
 12. Return to the WSUS console and select the `windows-10` computer group.
 13. Refresh the view and confirm that both `client-01.example.com` and `client-02.example.com` are displayed with a reported status of **99%**.
 
-**📸 Screenshot 10 — CLIENT-02 detected and assigned to the windows-10 group**
 
-![CLIENT-02 in WSUS computer group](screenshots/Screenshot%20(10).png)
+**📸 Screenshot 7 — Both clients displayed in the windows-10 group with 99% status**
 
-**📸 Screenshot 11 — Both clients displayed in the windows-10 group with 99% status**
-
-![Both WSUS clients reporting in the computer group](screenshots/Screenshot%20(11).png)
+![Both WSUS clients reporting in the computer group](screenshots/Screenshot%20(7).png)
 
 ## 🔎 Verification
 
