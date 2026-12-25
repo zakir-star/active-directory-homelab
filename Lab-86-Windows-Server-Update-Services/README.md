@@ -386,7 +386,7 @@ WSUS provides a central point from which administrators can synchronize selected
 
 ## 📌 Outcome
 
-Installed the WSUS role on the rebuilt DC-01, configured the content directory as `C:\wsus`, completed post-installation configuration, and synchronized selected Windows 10-related updates from Microsoft Update. Created and linked `WSUS_GPO` directly to the `example.com` domain root and configured the Windows Update policies to use `http://dc-01.example.com:8530`. Created the `windows-10` WSUS computer group, detected and assigned CLIENT-01 and CLIENT-02, approved selected updates for the group, and verified that both clients displayed **You're up to date** without direct internet connectivity. The WSUS console displayed both clients with a reported status of 99%.
+Installed the WSUS role on DC-01, configured the content directory as `C:\wsus`, completed post-installation configuration, and synchronized selected Windows 10-related updates from Microsoft Update. Created and linked `WSUS_GPO` directly to the `example.com` domain root and configured the Windows Update policies to use `http://dc-01.example.com:8530`. Created the `windows-10` WSUS computer group, detected and assigned CLIENT-01 and CLIENT-02, approved selected updates for the group, and verified that both clients displayed **You're up to date** without direct internet connectivity. The WSUS console displayed both clients with a reported status of 99%.
 
 ## 🙏 Acknowledgment
 
