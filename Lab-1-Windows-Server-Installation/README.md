@@ -100,3 +100,10 @@ This lab is part of my hands-on Active Directory homelab learning journey. Thank
 ## ✍️ Author's Note
 
 The screenshots for this lab are stored in the `screenshots` folder. Only selected milestone screenshots are embedded in this README to keep the instructions readable; the existing screenshot files are preserved in the repository.
+## 🌍 Real-World Use Case
+
+Organizations install Windows Server on physical or virtual machines to provide centralized network services. A server can later be configured with roles such as Active Directory Domain Services and DNS to manage users, computers, authentication, and name resolution across an organization's network. This lab demonstrates the initial operating system installation that prepares the server for those services.
+
+## ✅ Closing
+
+Windows Server 2022 is now installed on the `DC-01` virtual machine in VMware Workstation. This completes the initial server setup and provides the foundation for configuring Active Directory Domain Services and establishing the `example.com` domain in Lab 2.
