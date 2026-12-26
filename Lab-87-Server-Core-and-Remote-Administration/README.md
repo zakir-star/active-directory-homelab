@@ -116,7 +116,7 @@ The `192.168.1.0/24` scope represents a different subnet from the `10.0.0.0/24` 
 
 **📸 Screenshot 1 — Windows Server 2022 Standard Evaluation Server Core with SConfig**
 
-![Windows Server 2022 Server Core and SConfig](Screenshots/Screenshot%20(1).png)
+![Windows Server 2022 Server Core and SConfig](Screenshots/Screenshot%20(6).png)
 
 ### Step 2 — Configure the Static IPv4 Address
 
@@ -139,7 +139,7 @@ The `192.168.1.0/24` scope represents a different subnet from the `10.0.0.0/24` 
 
 **📸 Screenshot 2 — WS-CORE static IPv4 and DNS configuration**
 
-![WS-CORE network configuration](Screenshots/Screenshot%20(2).png)
+![WS-CORE network configuration](Screenshots/Screenshot%20(13).png)
 
 ### Step 3 — Verify Network Connectivity and Join the Domain
 
@@ -180,7 +180,7 @@ The `192.168.1.0/24` scope represents a different subnet from the `10.0.0.0/24` 
 
 **📸 Screenshot 3 — WS-CORE successfully joined to example.com**
 
-![WS-CORE domain membership](Screenshots/Screenshot%20(3).png)
+![WS-CORE domain membership](Screenshots/Screenshot%20(17).png)
 
 ### Step 4 — Enable Remote Administration and Add WS-CORE to Server Manager
 
@@ -198,7 +198,7 @@ The `192.168.1.0/24` scope represents a different subnet from the `10.0.0.0/24` 
 
 **📸 Screenshot 4 — WS-CORE added to Server Manager on DC-01**
 
-![WS-CORE listed in Server Manager](Screenshots/Screenshot%20(4).png)
+![WS-CORE listed in Server Manager](Screenshots/Screenshot%20(26).png)
 
 ### Step 5 — Install the DHCP Server Role Remotely
 
@@ -221,7 +221,7 @@ The `192.168.1.0/24` scope represents a different subnet from the `10.0.0.0/24` 
 
 **📸 Screenshot 5 — DHCP Server role installed and WS-CORE activated**
 
-![DHCP Server installed on WS-CORE](Screenshots/Screenshot%20(5).png)
+![DHCP Server installed on WS-CORE](Screenshots/Screenshot%20(32).png)
 
 ### Step 6 — Install DHCP Server Tools on DC-01
 
@@ -250,7 +250,7 @@ The `192.168.1.0/24` scope represents a different subnet from the `10.0.0.0/24` 
 
 **📸 Screenshot 6 — WS-CORE available in the DHCP management console on DC-01**
 
-![WS-CORE managed remotely through DHCP Manager](Screenshots/Screenshot%20(6).png)
+![WS-CORE managed remotely through DHCP Manager](Screenshots/Screenshot%20(39).png)
 
 ### Step 8 — Create and Activate the Scope-2 IPv4 Scope
 
@@ -281,7 +281,7 @@ The `192.168.1.0/24` scope represents a different subnet from the `10.0.0.0/24` 
 
 **📸 Screenshot 7 — Scope-2 created and active on WS-CORE**
 
-![Active Scope-2 IPv4 scope in DHCP Manager](Screenshots/Screenshot%20(7).png)
+![Active Scope-2 IPv4 scope in DHCP Manager](Screenshots/Screenshot%20(46).png)
 
 ## 🔎 Verification
 
