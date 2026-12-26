@@ -106,4 +106,4 @@ Organizations install Windows Server on physical or virtual machines to provide 
 
 ## ✅ Closing
 
-Windows Server 2022 is now installed on the `DC-01` virtual machine in VMware Workstation. This completes the initial server setup and provides the foundation for configuring Active Directory Domain Services and establishing the `example.com` domain in Lab 2.
+Windows Server 2022 is now installed on the `DC-01` virtual machine in VMware Workstation. This completes the initial server setup and provides the foundation for configuring Active Directory Domain Services and establishing the `example.com` domain.
