@@ -3,7 +3,7 @@
 Hands-on Active Directory and Windows Server labs using **Windows Server 2022** and **VMware Workstation**.  
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
-> **Status:** Labs 1–86 documented
+> **Status:** Labs 1–87 documented
 > **Last updated:** December 25, 2026
 
 ---
@@ -195,7 +195,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | Lab | Title | Status | What it covers |
 |-----|-------|--------|----------------|
 | **86** | [Windows Server Update Services (WSUS)](Lab-86-Windows-Server-Update-Services/README.md) | ✅ Completed | Install WSUS on DC-01, synchronize selected Windows 10 updates, configure a domain-linked WSUS GPO, approve updates for a computer group, and verify CLIENT-01 and CLIENT-02 without direct internet connectivity |
-| **87** | Server Core and Remote Administration | 📋 Planned | Compare Server Core with Desktop Experience and manage a server remotely |
+| **87** | [Server Core and Remote Administration](Lab-87-Server-Core-and-Remote-Administration/README.md) | ✅ Completed | Install Windows Server 2022 Server Core, join it to the domain, install DHCP remotely, and create and activate an IPv4 scope from DC-01 |
 | **88** | PowerShell for Windows Server Administration | 📋 Planned | Use PowerShell to inspect services, roles, users, and system configuration |
 | **89** | Event Viewer and Performance Monitoring | 📋 Planned | Use event logs, Performance Monitor, and Resource Monitor to investigate issues |
 | **90** | Server Role Maintenance, Migration, and Troubleshooting | 📋 Planned | Review role servicing, migration planning, and structured troubleshooting |
@@ -287,6 +287,7 @@ Short, focused guides for common Active Directory tasks that complement the main
 - Active Directory Rights Management Services deployment, Enterprise Root CA and IIS domain certificate preparation, AD RMS root cluster configuration with Windows Internal Database and centrally managed key storage, HTTPS cluster address and SCP registration, and distinction between file-share permissions and document usage rights; Office client-side rights testing remains pending
 - Active Directory auditing through Advanced Audit Policy Configuration, including account-logon and account-lockout auditing, user-account management, file-share access auditing, security-group membership changes, and Security event review in Event Viewer
 - Windows Server Update Services (WSUS) installation, post-installation configuration, Microsoft Update synchronization, product and classification selection, update approval, WSUS computer groups, domain-linked Windows Update Group Policy, and client detection/reporting verification
+- Windows Server Core installation and initial configuration with SConfig, static IPv4 and DNS configuration, domain joining, remote management, Server Manager remote-server administration, DHCP Server role installation, DHCP authorization, remote DHCP console administration, and IPv4 scope creation and activation
 
 ---
 
