@@ -331,7 +331,7 @@ The pipeline can be used to retrieve, filter, select, and pass information betwe
 
 **📸 Screenshot 2 — DC-01 static IPv4, DNS, and renamed NIC1 adapter**
 
-![PowerShell network configuration for the NIC1 adapter](Screenshots/Screenshot%20(6).png)
+![PowerShell network configuration for the NIC1 adapter](Screenshots/Screenshot%20(7).png)
 
 ### Step 4 — Install the Active Directory Domain Services Role
 
@@ -390,6 +390,7 @@ The pipeline can be used to retrieve, filter, select, and pass information betwe
 **📸 Screenshot 3 — AD DS forest promotion command and successful completion**
 
 ![PowerShell output from the ADDS forest promotion](Screenshots/Screenshot%20(13).png)
+![PowerShell output from the ADDS forest successful completion](Screenshots/Screenshot%20(14).png)
 
 ### Step 6 — Verify the Domain Controller and DNS
 
