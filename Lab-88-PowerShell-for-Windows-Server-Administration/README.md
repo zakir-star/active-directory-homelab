@@ -267,7 +267,7 @@ The pipeline can be used to retrieve, filter, select, and pass information betwe
 
 **📸 Screenshot 1 — Fresh Windows Server 2022 initial configuration**
 
-[Add screenshot — Server Manager showing the default computer name and WORKGROUP](Screenshots/)
+![Fresh Windows Server 2022 initial configuration in Server Manager](screenshots/Screenshot%20%281%29.png)
 
 ### Step 2 — Rename the Server to DC-01
 
@@ -331,7 +331,7 @@ The pipeline can be used to retrieve, filter, select, and pass information betwe
 
 **📸 Screenshot 2 — DC-01 static IPv4, DNS, and renamed NIC1 adapter**
 
-[Add screenshot — PowerShell output showing NIC1, 10.0.0.1, and DNS configuration](Screenshots/)
+![PowerShell network configuration for the NIC1 adapter](screenshots/Screenshot%20%286%29.png)
 
 ### Step 4 — Install the Active Directory Domain Services Role
 
@@ -389,7 +389,7 @@ The pipeline can be used to retrieve, filter, select, and pass information betwe
 
 **📸 Screenshot 3 — AD DS forest promotion command and successful completion**
 
-[Add screenshot — PowerShell showing the Install-ADDSForest operation completing](Screenshots/)
+![PowerShell output from the ADDS forest promotion](screenshots/Screenshot%20%2813%29.png)
 
 ### Step 6 — Verify the Domain Controller and DNS
 
@@ -413,7 +413,7 @@ The pipeline can be used to retrieve, filter, select, and pass information betwe
 
 **📸 Screenshot 4 — NTDS service running and DNS lookup for example.com**
 
-[Add screenshot — NTDS service status and nslookup verification](Screenshots/)
+![DNS lookup for example.com after domain controller promotion](screenshots/Screenshot%20%2816%29.png)
 
 ### Step 7 — Verify Domain Membership and Active Directory
 
@@ -443,7 +443,7 @@ The pipeline can be used to retrieve, filter, select, and pass information betwe
 
 **📸 Screenshot 5 — IT and Staff Organizational Units in ADUC**
 
-[Add screenshot — ADUC showing the nested IT and Staff OUs](Screenshots/)
+![Active Directory Users and Computers showing the IT and Staff OU hierarchy](screenshots/Screenshot%20%2821%29.png)
 
 ### Step 9 — Create the IT_Staff_Group Security Group
 
@@ -499,7 +499,7 @@ The pipeline can be used to retrieve, filter, select, and pass information betwe
 
 **📸 Screenshot 6 — Domain user accounts created in the Staff OU**
 
-[Add screenshot — ADUC showing user01, user02, and user03](Screenshots/)
+![user01, user02, and user03 visible in the Staff OU](screenshots/Screenshot%20%2830%29.png)
 
 ### Step 12 — Add the Three Users to IT_Staff_Group
 
@@ -535,7 +535,7 @@ The pipeline can be used to retrieve, filter, select, and pass information betwe
 
 **📸 Screenshot 7 — IT_Staff_Group membership after removing user03**
 
-[Add screenshot — Members tab showing user01 and user02, with user03 removed](Screenshots/)
+![Final IT_Staff_Group membership showing user01 and user02](screenshots/Screenshot%20%2834%29.png)
 
 ## 🔎 Verification
 
