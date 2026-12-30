@@ -202,25 +202,25 @@ Scheduling allows administrators to collect performance data during chosen perio
 10. Click **Filter Current Log**, select **Warning** under **Event level**, and click **OK**.
 11. Review the Warning-level events displayed in the System log.
 
-**📸 Screenshot 1 — Application log Warning events**
-
-![Application log Warning events](Screenshots/Screenshot%20(3).png)
-
-.png)
-
-**📸 Screenshot 2 — System log Warning events**
-
-![System log Warning events](Screenshots/Screenshot%20(7).png)
-
-.png)
-![Filtered Warning events in Windows Logs](Screenshots/Screenshot%20(7).png)
 
 
-**📸 Screenshot 3 — Application Warnings Custom View**
 
-![Application Warnings Custom View](Screenshots/Screenshot%20(12).png)
 
-.png)
+
+
+
+
+
+
+
+**📸 Screenshot 20 — Application log Warning events**
+
+![Application log Warning events](Screenshots/Screenshot%20%283%29.png)
+
+
+**📸 Screenshot 21 — System log Warning events**
+
+![System log Warning events](Screenshots/Screenshot%20%287%29.png)
 
 ### Step 2 — Create an Application Warnings Custom View
 
@@ -237,11 +237,13 @@ Scheduling allows administrators to collect performance data during chosen perio
 8. Expand **Custom Views** and select **Application Warnings**.
 9. Verify that the view displays Warning-level events from the Application log.
 
-**📸 Screenshot 4 — Exported All Events log reopened in Event Viewer**
 
-![Exported All Events log reopened in Event Viewer](Screenshots/Screenshot%20(17).png)
 
-.png)
+
+
+**📸 Screenshot 19 — Application Warnings Custom View**
+
+![Application Warnings Custom View](Screenshots/Screenshot%20%2812%29.png)
 
 ### Step 3 — Export and Reopen the Application Event Log
 
@@ -257,17 +259,16 @@ Scheduling allows administrators to collect performance data during chosen perio
 7. Double-click the file to open it in Event Viewer.
 8. Verify that the saved event log opens and its events can be reviewed.
 
-**📸 Screenshot 5 — DC-01 added to CLIENT-01 Event Log Readers**
 
-![DC-01 added to CLIENT-01 Event Log Readers](Screenshots/Screenshot%20(27).png)
 
-.png)
 
-**📸 Screenshot 6 — Collected Events subscription configuration**
 
-![Collected Events subscription configuration](Screenshots/Screenshot%20(29).png)
 
-.png)
+
+
+**📸 Screenshot 18 — Exported Application log reopened in Event Viewer**
+
+![Exported Application log reopened in Event Viewer](Screenshots/Screenshot%20%2817%29.png)
 
 ### Step 4 — Configure WinRM and Windows Event Collector on DC-01
 
@@ -289,11 +290,13 @@ Scheduling allows administrators to collect performance data during chosen perio
 6. Verify that the command reports that the Windows Event Collector service was configured successfully.
 7. Close Windows PowerShell.
 
-**📸 Screenshot 7 — Successful CLIENT-01 connectivity test**
 
-![Successful CLIENT-01 connectivity test](Screenshots/Screenshot%20(33).png)
 
-.png)
+
+
+**📸 Screenshot 17 — WinRM and Windows Event Collector configuration on DC-01**
+
+![WinRM and Windows Event Collector configuration on DC-01](Screenshots/Screenshot%20%2818%29.png)
 
 ### Step 5 — Configure WinRM and Event Log Reader Permissions on CLIENT-01
 
@@ -321,11 +324,13 @@ Scheduling allows administrators to collect performance data during chosen perio
 14. In the Event Log Readers Properties window, click **Apply → OK**.
 15. Verify that DC-01 is listed as a member of the Event Log Readers group.
 
-**📸 Screenshot 8 — WEF event levels and Windows Logs selected**
 
-![WEF event levels and Windows Logs selected](Screenshots/Screenshot%20(37).png)
 
-.png)
+
+
+**📸 Screenshot 16 — DC-01 added to CLIENT-01 Event Log Readers group**
+
+![DC-01 added to CLIENT-01 Event Log Readers group](Screenshots/Screenshot%20%2827%29.png)
 
 ### Step 6 — Create a Collector-Initiated Subscription on DC-01
 
@@ -348,11 +353,18 @@ Scheduling allows administrators to collect performance data during chosen perio
 9. Verify that the connectivity test reports **Connectivity test succeeded**.
 10. Click **OK** to return to the subscription properties.
 
-**📸 Screenshot 9 — WEF advanced settings: Machine Account and Minimize Latency**
 
-![WEF advanced settings: Machine Account and Minimize Latency](Screenshots/Screenshot%20(39).png)
 
-.png)
+
+
+**📸 Screenshot 14 — Collected Events subscription configuration**
+
+![Collected Events subscription configuration](Screenshots/Screenshot%20%2829%29.png)
+
+
+**📸 Screenshot 15 — Successful CLIENT-01 connectivity test**
+
+![Successful CLIENT-01 connectivity test](Screenshots/Screenshot%20%2833%29.png)
 
 ### Step 7 — Configure Events to Collect and Subscription Advanced Settings
 
@@ -371,11 +383,23 @@ Scheduling allows administrators to collect performance data during chosen perio
 9. Expand **Subscriptions** and select **Collected Events**.
 10. Verify that the subscription status is **Active**.
 
-**📸 Screenshot 10 — Collected Events subscription Active**
 
-![Collected Events subscription Active](Screenshots/Screenshot%20(40).png)
 
-.png)
+
+
+**📸 Screenshot 11 — WEF event levels and Windows Logs selected**
+
+![WEF event levels and Windows Logs selected](Screenshots/Screenshot%20%2837%29.png)
+
+
+**📸 Screenshot 12 — Machine Account and Minimize Latency advanced settings**
+
+![Machine Account and Minimize Latency advanced settings](Screenshots/Screenshot%20%2839%29.png)
+
+
+**📸 Screenshot 13 — Collected Events subscription Active**
+
+![Collected Events subscription Active](Screenshots/Screenshot%20%2840%29.png)
 
 ### Step 8 — Generate Client Events and Verify Forwarding on DC-01
 
@@ -387,11 +411,13 @@ Scheduling allows administrators to collect performance data during chosen perio
 6. Review the events displayed in Forwarded Events.
 7. Verify that events generated by CLIENT-01 are now visible on DC-01.
 
-**📸 Screenshot 11 — CLIENT-01 events received in Forwarded Events**
 
-![CLIENT-01 events received in Forwarded Events](Screenshots/Screenshot%20(44).png)
 
-.png)
+
+
+**📸 Screenshot 10 — CLIENT-01 events received in DC-01 Forwarded Events**
+
+![CLIENT-01 events received in DC-01 Forwarded Events](Screenshots/Screenshot%20%2844%29.png)
 
 ### Step 9 — Explore Task Manager
 
@@ -407,17 +433,21 @@ Scheduling allows administrators to collect performance data during chosen perio
 10. Return to Task Manager and select **Performance**.
 11. Click **Open Resource Monitor**.
 
-**📸 Screenshot 12 — Task Manager Processes tab**
 
-![Task Manager Processes tab](Screenshots/Screenshot%20(45).png)
 
-.png)
 
-**📸 Screenshot 13 — Task Manager Performance tab showing memory usage**
 
-![Task Manager Performance tab showing memory usage](Screenshots/Screenshot%20(47).png)
 
-.png)
+
+
+**📸 Screenshot 8 — Task Manager Processes tab**
+
+![Task Manager Processes tab](Screenshots/Screenshot%20%2845%29.png)
+
+
+**📸 Screenshot 9 — Task Manager Performance tab**
+
+![Task Manager Performance tab](Screenshots/Screenshot%20%2847%29.png)
 
 ### Step 10 — Explore Resource Monitor
 
@@ -438,23 +468,29 @@ Scheduling allows administrators to collect performance data during chosen perio
 6. Select **Network** and review Send, Receive, Total, and TCP activity.
 7. Close Resource Monitor when the inspection is complete.
 
-**📸 Screenshot 14 — Resource Monitor Overview**
 
-![Resource Monitor Overview](Screenshots/Screenshot%20(53).png)
 
-.png)
 
-**📸 Screenshot 15 — Resource Monitor Memory details**
 
-![Resource Monitor Memory details](Screenshots/Screenshot%20(55).png)
 
-.png)
 
-**📸 Screenshot 16 — Resource Monitor Disk activity**
 
-![Resource Monitor Disk activity](Screenshots/Screenshot%20(56).png)
 
-.png)
+
+
+**📸 Screenshot 5 — Resource Monitor Overview**
+
+![Resource Monitor Overview](Screenshots/Screenshot%20%2853%29.png)
+
+
+**📸 Screenshot 6 — Resource Monitor Memory details**
+
+![Resource Monitor Memory details](Screenshots/Screenshot%20%2855%29.png)
+
+
+**📸 Screenshot 7 — Resource Monitor Disk activity**
+
+![Resource Monitor Disk activity](Screenshots/Screenshot%20%2856%29.png)
 
 ### Step 11 — Add a Processor User Time Counter in Performance Monitor
 
@@ -473,11 +509,13 @@ Scheduling allows administrators to collect performance data during chosen perio
 8. Verify that the **% User Time** graph is displayed.
 9. Uncheck **% Processor Time** to view only the **% User Time** counter.
 
-**📸 Screenshot 17 — Resource Monitor Network activity**
 
-![Resource Monitor Network activity](Screenshots/Screenshot%20(57).png)
 
-.png)
+
+
+**📸 Screenshot 4 — Processor % User Time in Performance Monitor**
+
+![Processor % User Time in Performance Monitor](Screenshots/Screenshot%20%2863%29.png)
 
 ### Step 12 — Create a User Defined Data Collector Set
 
@@ -512,11 +550,13 @@ Scheduling allows administrators to collect performance data during chosen perio
 15. Click **Finish**.
 16. Expand **User Defined** and verify that the `Temp` Data Collector Set is listed.
 
-**📸 Screenshot 18 — Performance Monitor showing Processor % User Time**
 
-![Performance Monitor showing Processor % User Time](Screenshots/Screenshot%20(63).png)
 
-.png)
+
+
+**📸 Screenshot 3 — Temp Data Collector Set with five counters and 3-second interval**
+
+![Temp Data Collector Set with five counters and 3-second interval](Screenshots/Screenshot%20%2875%29.png)
 
 ### Step 13 — Start and Stop Data Collection and Review the Report
 
@@ -532,17 +572,16 @@ Scheduling allows administrators to collect performance data during chosen perio
 
 8. Review the report and the graphs for the selected performance counters.
 
-**📸 Screenshot 19 — Temp Data Collector Set with five counters and 3-second interval**
 
-![Temp Data Collector Set with five counters and 3-second interval](Screenshots/Screenshot%20(75).png)
 
-.png)
 
-**📸 Screenshot 20 — Temp Data Collector Set report graphs**
 
-![Temp Data Collector Set report graphs](Screenshots/Screenshot%20(81).png)
 
-.png)
+
+
+**📸 Screenshot 2 — Generated Temp Data Collector Set report graphs**
+
+![Generated Temp Data Collector Set report graphs](Screenshots/Screenshot%20%2881%29.png)
 
 ### Step 14 — Explore Data Collector Set Scheduling
 
@@ -558,11 +597,13 @@ Scheduling allows administrators to collect performance data during chosen perio
 5. Inspect the available options to understand how a Data Collector Set can be scheduled.
 6. Close the Properties window after reviewing the settings.
 
-**📸 Screenshot 21 — Temp Data Collector Set scheduling options**
 
-![Temp Data Collector Set scheduling options](Screenshots/Screenshot%20(84).png)
 
-.png)
+
+
+**📸 Screenshot 1 — Temp Data Collector Set scheduling options**
+
+![Temp Data Collector Set scheduling options](Screenshots/Screenshot%20%2884%29.png)
 
 ## 🔎 Verification
 
