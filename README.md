@@ -3,8 +3,8 @@
 Hands-on Active Directory and Windows Server labs using **Windows Server 2022** and **VMware Workstation**.  
 This repository documents my journey of building, managing, and expanding a Windows domain environment from scratch.
 
-> **Status:** Labs 1–88 documented
-> **Last updated:** December 29, 2026
+> **Status:** Labs 1–89 documented
+> **Last updated:** December 31, 2026
 
 ---
 
@@ -197,7 +197,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | **86** | [Windows Server Update Services (WSUS)](Lab-86-Windows-Server-Update-Services/README.md) | ✅ Completed | Install WSUS on DC-01, synchronize selected Windows 10 updates, configure a domain-linked WSUS GPO, approve updates for a computer group, and verify CLIENT-01 and CLIENT-02 without direct internet connectivity |
 | **87** | [Server Core and Remote Administration](Lab-87-Server-Core-and-Remote-Administration/README.md) | ✅ Completed | Install Windows Server 2022 Server Core, join it to the domain, install DHCP remotely, and create and activate an IPv4 scope from DC-01 |
 | **88** | [PowerShell for Windows Server Administration](Lab-88-PowerShell-for-Windows-Server-Administration/README.md) | ✅ Completed | Use PowerShell ISE to configure Windows Server 2022, deploy the `example.com` forest and Domain Controller, verify AD DS and DNS, and manage OUs, domain users, and security-group membership |
-| **89** | Event Viewer and Performance Monitoring | 📋 Planned | Use event logs, Performance Monitor, and Resource Monitor to investigate issues |
+| **89** | [Event Viewer and Performance Monitoring](Lab-89-Event-Viewer-and-Performance-Monitoring/README.md) | ✅ Completed | Inspect and filter Windows event logs, create a Custom View, export an EVTX log, configure Windows Event Forwarding from CLIENT-01 to DC-01, and use Task Manager, Resource Monitor, Performance Monitor, and a User Defined Data Collector Set to review system activity |
 | **90** | Server Role Maintenance, Migration, and Troubleshooting | 📋 Planned | Review role servicing, migration planning, and structured troubleshooting |
 
 ### Phase 17 — Additional Windows Server Infrastructure Services
@@ -289,6 +289,7 @@ Short, focused guides for common Active Directory tasks that complement the main
 - Windows Server Update Services (WSUS) installation, post-installation configuration, Microsoft Update synchronization, product and classification selection, update approval, WSUS computer groups, domain-linked Windows Update Group Policy, and client detection/reporting verification
 - Windows Server Core installation and initial configuration with SConfig, static IPv4 and DNS configuration, domain joining, remote management, Server Manager remote-server administration, DHCP Server role installation, DHCP authorization, remote DHCP console administration, and IPv4 scope creation and activation
 - PowerShell fundamentals and Windows Server administration using PowerShell ISE, including Verb-Noun naming, command discovery and help, command types, variables, modules, pipeline operations, server configuration, AD DS deployment, and Active Directory OU, user, and security-group management
+- Windows event-log administration using Event Viewer, event filtering and Custom Views, EVTX export, Windows Event Forwarding from a domain-joined client, and system performance inspection with Task Manager, Resource Monitor, Performance Monitor, and User Defined Data Collector Sets
 
 ---
 
