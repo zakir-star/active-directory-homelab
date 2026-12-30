@@ -208,7 +208,9 @@ Scheduling allows administrators to collect performance data during chosen perio
 
 **📸 Screenshot 2 — Warning events filtered in the Application and System logs**
 
-![Filtered Warning events in Windows Logs](Screenshots/Screenshot%20(2).png)
+![Filtered Warning events in Windows Logs](Screenshots/Screenshot%20(3).png)
+![Filtered Warning events in Windows Logs](Screenshots/Screenshot%20(7).png)
+
 
 **📸 Screenshot 3 — Security and Setup logs in Event Viewer**
 
