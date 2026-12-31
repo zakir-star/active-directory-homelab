@@ -222,6 +222,59 @@ This part begins with migration planning and compatibility concepts. The practic
 
 The migration planning and role-specific validation activities will be documented as they are studied and completed.
 
+#### Step 2 — Study Migration Prerequisites and Compatibility
+
+Before migrating a server role, administrators must confirm that the source and destination environments meet the technical and operational requirements of the planned migration. A migration should not begin until dependencies, compatibility, recovery options, and the expected service impact are understood.
+
+**1. Operating-system and migration-path compatibility**
+
+- Identify the exact source and destination Windows Server versions, editions, installation options, and update levels.
+- Confirm that the role supports the proposed destination operating system.
+- Check Microsoft's supported migration path and role-specific migration documentation. Not every role supports a direct in-place upgrade or the same migration method.
+- Review application and management-tool compatibility, including any required versions of .NET, drivers, agents, or administration tools.
+
+**2. Hardware and capacity requirements**
+
+- Confirm that the destination meets the role's CPU, memory, storage, and network requirements.
+- Estimate the data and database capacity required, including expected growth and temporary space needed during migration.
+- Check storage performance and available capacity rather than considering free space alone.
+
+**3. Network and identity dependencies**
+
+- Document the source and destination server names, IP configuration, DNS settings, firewall rules, and required ports.
+- Identify dependencies on Active Directory, DNS, DHCP, certificates, service accounts, permissions, and other servers.
+- Confirm that name resolution and network connectivity between the systems are working as required.
+
+**4. Data, configuration, and application readiness**
+
+- Identify the data, role configuration, shares, permissions, scheduled tasks, certificates, and application settings that must be preserved.
+- Determine whether the role uses a supported migration tool, export/import process, replication method, or a new installation and reconfiguration approach.
+- Check whether clients or applications rely on the existing server name, IP address, share path, or service endpoint.
+
+**5. Backup, rollback, and maintenance planning**
+
+- Take and verify suitable backups before making migration changes.
+- Define a maintenance window and communicate expected service impact.
+- Prepare a rollback plan that identifies how the organization will restore service if migration validation fails.
+- Avoid treating a backup as a rollback plan unless the recovery procedure has been considered and can be carried out.
+
+**6. Active Directory-specific considerations**
+
+For an Active Directory Domain Services migration to Windows Server 2022, administrators must additionally review:
+
+- Domain and forest functional-level requirements and supported domain-controller operating-system combinations.
+- Active Directory replication health and the status of SYSVOL and NETLOGON shares.
+- DNS configuration, AD-integrated zones, and domain-controller name resolution.
+- FSMO role ownership and the planned transfer of roles when appropriate.
+- Global Catalog placement, site and subnet configuration, and any application dependencies on the existing domain controller.
+- A supported promotion, validation, FSMO transfer, and old-domain-controller demotion sequence.
+
+A new Windows Server 2022 domain controller is normally introduced into the existing domain and allowed to replicate directory data before the older domain controller is retired. The administrator verifies authentication, DNS, replication, and dependent services before proceeding with demotion. The exact procedure must follow the supported Microsoft guidance for the source and destination versions.
+
+**Important:** This is a theory and planning exercise in the current lab. No Windows Server 2012 R2 source machine is available, and no domain-controller migration is being performed. The existing DC-01 will not be altered for this exercise.
+
+**📸 Screenshots:** No screenshots are required for this theory-only step. Screenshots will be added only if a later practical migration-planning or validation activity is actually performed.
+
 ### Part 3 — Server Troubleshooting
 
 Troubleshooting exercises will use safe observations and controlled, reversible scenarios. No deliberate interruption of AD DS, DNS, or other critical domain-controller services is included.
