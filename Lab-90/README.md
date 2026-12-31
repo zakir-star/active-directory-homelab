@@ -135,18 +135,12 @@ In this lab, troubleshooting exercises must not deliberately damage DC-01, inter
 ![Task Manager Memory performance](Screenshots/Screenshot%20(3).png)
 
 
-**📸 File Explorer — Available drives**
-
-![Available drives in This PC](Screenshots/Screenshot%20(5).png)
 
 
 
 
 
 
-**📸 Event Viewer — Windows log inspection**
-
-![Event Viewer inspection](Screenshots/Screenshot%20(11).png)
 
 
 **Observation:** The server's local information, CPU and memory activity, Ethernet activity, available drives, selected domain-controller services, and event logs were reviewed. This was an inspection-only assessment; no critical service was stopped or reconfigured.
@@ -158,13 +152,7 @@ In this lab, troubleshooting exercises must not deliberately damage DC-01, inter
 3. Open **View update history** to review the updates recorded on the system.
 4. Record whether an online update check can be completed. Do not report an online scan as successful when the server cannot reach its update source.
 
-**📸 Windows Update — Current update status**
 
-![Windows Update status](Screenshots/Screenshot%20(13).png)
-
-**📸 Windows Update — Update history**
-
-![Windows Update history](Screenshots/Screenshot%20(14).png)
 
 
 **Observation:** Windows Update and the available update history were reviewed. DC-01 did not have internet connectivity during this exercise, so an online update check could not be completed. No update installation is claimed as part of this step.
@@ -178,9 +166,6 @@ In this lab, troubleshooting exercises must not deliberately damage DC-01, inter
 5. Under **Error checking**, select **Check** and follow the on-screen instructions.
 6. Review the result after the check completes.
 
-**📸 Disk Management — Disk and volume layout**
-
-![Disk Management layout](Screenshots/Screenshot%20(16).png)
 
 
 **📸 C: drive — Error-checking result**
