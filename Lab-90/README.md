@@ -122,53 +122,32 @@ In this lab, troubleshooting exercises must not deliberately damage DC-01, inter
 7. Open **Server Manager → Tools → Event Viewer** and review the relevant Windows logs, including Application and System.
 8. Record observations for later maintenance and troubleshooting work.
 
-**📸 Screenshot 1 — Server Manager Local Server overview**
+**📸 Server Manager — Local Server overview**
 
 ![Server Manager Local Server overview](Screenshots/Screenshot%20(1).png)
 
-**📸 Screenshot 2 — CPU performance and uptime**
+**📸 Task Manager — CPU performance and uptime**
 
 ![Task Manager CPU performance](Screenshots/Screenshot%20(2).png)
 
-**📸 Screenshot 3 — Memory utilization**
+**📸 Task Manager — Memory utilization**
 
 ![Task Manager Memory performance](Screenshots/Screenshot%20(3).png)
 
-**📸 Screenshot 4 — Ethernet activity**
 
-![Task Manager Ethernet performance](Screenshots/Screenshot%20(4).png)
-
-**📸 Screenshot 5 — Available drives in This PC**
+**📸 File Explorer — Available drives**
 
 ![Available drives in This PC](Screenshots/Screenshot%20(5).png)
 
-**📸 Screenshot 6 — Active Directory Domain Services status**
 
-![Active Directory Domain Services status](Screenshots/Screenshot%20(6).png)
 
-**📸 Screenshot 7 — DNS service status**
 
-![DNS service status](Screenshots/Screenshot%20(7).png)
 
-**📸 Screenshot 8 — Kerberos Key Distribution Center status**
 
-![Kerberos Key Distribution Center status](Screenshots/Screenshot%20(8).png)
-
-**📸 Screenshot 9 — Netlogon service status**
-
-![Netlogon service status](Screenshots/Screenshot%20(9).png)
-
-**📸 Screenshot 10 — Windows Time service status**
-
-![Windows Time service status](Screenshots/Screenshot%20(10).png)
-
-**📸 Screenshot 11 — Event Viewer inspection**
+**📸 Event Viewer — Windows log inspection**
 
 ![Event Viewer inspection](Screenshots/Screenshot%20(11).png)
 
-**📸 Screenshot 12 — Event Viewer log review**
-
-![Event Viewer log review](Screenshots/Screenshot%20(12).png)
 
 **Observation:** The server's local information, CPU and memory activity, Ethernet activity, available drives, selected domain-controller services, and event logs were reviewed. This was an inspection-only assessment; no critical service was stopped or reconfigured.
 
@@ -179,17 +158,14 @@ In this lab, troubleshooting exercises must not deliberately damage DC-01, inter
 3. Open **View update history** to review the updates recorded on the system.
 4. Record whether an online update check can be completed. Do not report an online scan as successful when the server cannot reach its update source.
 
-**📸 Screenshot 13 — Windows Update status**
+**📸 Windows Update — Current update status**
 
 ![Windows Update status](Screenshots/Screenshot%20(13).png)
 
-**📸 Screenshot 14 — Windows Update history**
+**📸 Windows Update — Update history**
 
 ![Windows Update history](Screenshots/Screenshot%20(14).png)
 
-**📸 Screenshot 15 — Windows Update settings review**
-
-![Windows Update settings review](Screenshots/Screenshot%20(15).png)
 
 **Observation:** Windows Update and the available update history were reviewed. DC-01 did not have internet connectivity during this exercise, so an online update check could not be completed. No update installation is claimed as part of this step.
 
@@ -202,15 +178,12 @@ In this lab, troubleshooting exercises must not deliberately damage DC-01, inter
 5. Under **Error checking**, select **Check** and follow the on-screen instructions.
 6. Review the result after the check completes.
 
-**📸 Screenshot 16 — Disk Management layout**
+**📸 Disk Management — Disk and volume layout**
 
 ![Disk Management layout](Screenshots/Screenshot%20(16).png)
 
-**📸 Screenshot 17 — C: drive Tools properties**
 
-![C drive Tools properties](Screenshots/Screenshot%20(17).png)
-
-**📸 Screenshot 18 — C: drive error-checking result**
+**📸 C: drive — Error-checking result**
 
 ![C drive error checking](Screenshots/Screenshot%20(18).png)
 
@@ -218,7 +191,25 @@ In this lab, troubleshooting exercises must not deliberately damage DC-01, inter
 
 ### Part 2 — Server Role Migration
 
-This part begins with migration planning and compatibility concepts. The practical environment does not include a separate Windows Server 2012 R2 source domain controller, so no source server or production role is being migrated in this exercise.
+#### Step 1 — Understand Why Organizations Migrate Server Roles
+
+Organizations migrate server roles when an existing server or operating-system version no longer meets operational, security, capacity, or support requirements. A migration can also help consolidate infrastructure, replace aging hardware, improve performance, or move a workload to a platform that is supported by the organization.
+
+Common reasons include:
+
+- **Operating-system support:** Move workloads away from an operating system that is approaching or has reached the end of support.
+- **Hardware lifecycle:** Replace aging or unreliable hardware while preserving required services and data.
+- **Capacity and performance:** Move a role to a server with resources better suited to its workload.
+- **Security and compliance:** Adopt a supported platform and updated security capabilities.
+- **Infrastructure consolidation:** Reduce server sprawl or reorganize services to simplify administration.
+
+A role migration must be planned around the role's dependencies and the organization's service requirements. The goal is not simply to move files or install a newer operating system; it is to transfer the workload while maintaining service functionality and data integrity.
+
+#### Step 2 — Study Migration Prerequisites and Compatibility
+
+This part covers migration planning and compatibility concepts. The practical environment does not include a separate Windows Server 2012 R2 source domain controller, so no source server or production role is being migrated in this exercise.
+
+Before migrating a server role, administrators must confirm that the source and destination environments meet the technical and operational requirements of the planned migration. A migration should not begin until dependencies, compatibility, recovery options, and the expected service impact are understood. The practical environment does not include a separate Windows Server 2012 R2 source domain controller, so no source server or production role is being migrated in this exercise.
 
 The migration planning and role-specific validation activities will be documented as they are studied and completed.
 
