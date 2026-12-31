@@ -198,7 +198,7 @@ Some exercises require multiple Windows Server VMs, compatible storage, and addi
 | **87** | [Server Core and Remote Administration](Lab-87-Server-Core-and-Remote-Administration/README.md) | ✅ Completed | Install Windows Server 2022 Server Core, join it to the domain, install DHCP remotely, and create and activate an IPv4 scope from DC-01 |
 | **88** | [PowerShell for Windows Server Administration](Lab-88-PowerShell-for-Windows-Server-Administration/README.md) | ✅ Completed | Use PowerShell ISE to configure Windows Server 2022, deploy the `example.com` forest and Domain Controller, verify AD DS and DNS, and manage OUs, domain users, and security-group membership |
 | **89** | [Event Viewer and Performance Monitoring](Lab-89-Event-Viewer-and-Performance-Monitoring/README.md) | ✅ Completed | Inspect and filter Windows event logs, create a Custom View, export an EVTX log, configure Windows Event Forwarding from CLIENT-01 to DC-01, and use Task Manager, Resource Monitor, Performance Monitor, and a User Defined Data Collector Set to review system activity |
-| **90** | Server Role Maintenance, Migration, and Troubleshooting | 📋 Planned | Review role servicing, migration planning, and structured troubleshooting |
+| **90** | [Server Role Maintenance, Migration, and Troubleshooting](Lab-90/README.md) | 🚧 In Progress | Review server health, update and disk status, resource utilization, migration planning, and structured troubleshooting |
 
 ### Phase 17 — Additional Windows Server Infrastructure Services
 
